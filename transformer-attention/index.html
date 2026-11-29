@@ -10,6 +10,17 @@
 <body>
 
 <style>
+.grid{grid-template-rows:auto auto auto auto;align-items:stretch}
+.grid>.card{display:grid;grid-row:span 4;grid-template-rows:auto auto auto 1fr;grid-template-rows:subgrid;row-gap:.45rem}
+.grid>.card h3,.grid>.card .nodesel,.dark .grid>.card .panel-meta{margin:0}
+.grid>.card .nodesel{min-height:44px;min-width:0;flex-wrap:nowrap}
+.grid>.card .nodesel select{min-width:0;max-width:100%;flex:1}
+.panel-body{min-width:0}
+.frameHead{align-items:end}
+.paper>.results{margin-top:.65rem;align-items:stretch}
+@media(max-width:800px){.grid{grid-template-rows:none}.grid>.card{grid-row:auto;grid-template-rows:auto auto auto auto}}
+</style>
+<style>
 .hero{padding:1rem 0 .6rem}.hero h1{font-size:clamp(1.8rem,4vw,3rem);margin:.4rem 0}.hero p{margin:.4rem 0}.hero .warning{margin:.5rem 0;padding:.5rem .75rem}.hero .hint{font-size:.83rem}.settings{padding:12px 18px}.transport{padding:12px 18px}.flowview{margin:1rem 0 .6rem;background:#091d1a;border:1px solid #365a51;border-radius:12px;overflow:hidden}.flowview canvas{display:block;width:100%;height:248px;cursor:crosshair}.flowview figcaption{padding:.5rem .8rem;font-size:.82rem;color:#bddad1;border-top:1px solid #29463e}.cross-link{margin:.6rem 0;padding:.45rem .7rem;border-left:3px solid #f1cb76;background:#203d35;color:#f3d994;font-size:.88rem}.tensor, .heat{font-variant-numeric:tabular-nums}
 @media(max-width:640px){.hero{padding-top:.8rem}.flowview canvas{height:232px}.settings,.transport{padding:10px}.hero .hint{font-size:.8rem}}
 </style>
@@ -39,7 +50,7 @@
     <nav class='chapters' id='chapters' aria-label='十二阶段'></nav>
   </section>
   <section class='dark' aria-labelledby='phaseTitle'>
-    <div class='frameHead'><div><div id='stepNo' class='kicker'></div><h2 id='phaseTitle'></h2></div><div class='choice'><label for='att'>注意力</label><select id='att'><option value='enc'>Encoder 自注意力</option><option value='self'>Decoder 因果自注意力</option><option value='cross'>Decoder 交叉注意力</option></select><label for='head'>头</label><select id='head'><option value='0'>第 1 头</option><option value='1'>第 2 头</option></select></div></div>
+    <div class='frameHead'><div><div id='stepNo' class='kicker'></div><h2 id='phaseTitle'></h2></div><div class='choice'><label for='att'>注意力</label><select id='att'><option value='enc'>Encoder 自注意力</option><option value='self'>Decoder 因果自注意力</option><option value='cross'>Decoder 交叉注意力</option></select></div></div>
     <p id='phaseText'></p><p id='phaseFormula' class='formula'></p>
     <figure class='flowview'><canvas id='flowCanvas' aria-label='当前 token 的嵌入坐标与注意力汇聚动态示意'></canvas><figcaption id='flowCaption'>线条与光点示意数据流；数值来自当前教学模型，不代表实际运算耗时。</figcaption></figure>
     <div class='arch' id='arch' aria-label='原论文结构缩略图；此处每栈一层'></div>
@@ -48,25 +59,30 @@
     <div class='chips' id='tokens' aria-label='选择查询 token'></div>
     <div class='grid'>
       <article class='card' aria-labelledby='heatTitle'>
-        <h3 id='heatTitle'>注意力矩阵</h3><p id='heatCaption' class='hint'></p>
+        <h3 id='heatTitle'>注意力矩阵</h3>
+        <div class='nodesel'><label for='head'>头</label><select id='head'><option value='0'>第 1 头</option><option value='1'>第 2 头</option></select></div>
+        <p id='heatCaption' class='hint panel-meta'></p>
+        <div class='panel-body'>
         <div class='scroller' id='heat' tabindex='0' aria-label='可横向滚动的注意力矩阵'></div>
         <div class='legend' id='legend'></div>
-        <div id='cell' aria-label='矩阵格的数值分解'></div>
+        <div id='cell' aria-label='矩阵格的数值分解'></div></div>
       </article>
       <article class='card' aria-labelledby='inspectTitle'>
         <h3 id='inspectTitle'>向量与参数</h3>
         <div class='nodesel'><label for='tensor'>查看</label><select id='tensor'></select></div>
-        <p id='tensorMeta' class='hint'></p>
+        <p id='tensorMeta' class='hint panel-meta'></p>
+        <div class='panel-body'>
         <div class='scroller' id='matrix' tabindex='0' aria-label='可横向滚动的数值矩阵'></div>
-        <div id='vector'></div>
+        <div id='vector'></div></div>
       </article>
     </div>
   </section>
   <section class='paper' aria-labelledby='decodeTitle'>
     <h2 id='decodeTitle'>下一 token · 自回归解码</h2>
     <p class='hint'>始终用当前 decoder 前缀最后一行的 logits；查询行选择仅用于观察。没有真实目标序列。每次选择后追加一个 token，遇 EOS 或累计 6 个就停止。</p>
+    <label><input id='autoDecode' type='checkbox' checked> 末段自动解码最多 3 步（遇 EOS 停止）</label>
     <div class='results'>
-      <div><label><input id='autoDecode' type='checkbox' checked> 末段自动解码最多 3 步（遇 EOS 停止）</label><br><strong>当前 decoder 前缀</strong><div class='chips' id='prefix'></div><div class='fields'>
+      <div><strong>当前 decoder 前缀</strong><div class='chips' id='prefix'></div><div class='fields'>
         <label>解码方式<select id='mode'><option value='argmax'>Argmax（最高概率）</option><option value='sample'>温度采样</option></select></label>
         <label class='short'>温度 T<input id='temp' type='number' min='0.1' max='3' step='0.1' value='1' disabled></label>
       </div><div class='row'><button id='generate' class='primary' type='button'>生成一个 token</button><button id='reset' type='button'>重置 decoder 前缀</button></div><p id='generation' class='detailLine' aria-live='polite'></p></div>
