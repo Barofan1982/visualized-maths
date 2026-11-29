@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>看一个 token 的向量旅程 · Attention Is All You Need</title>
+<style>
+:root{color-scheme:light;--paper:#f7f3e9;--ink:#172926;--muted:#455b55;--line:#d6dacf;--night:#102724;--panel:#193632;--on:#f4f8ed;--dim:#bbd0c7;--teal:#8af2da;--gold:#ffd484;--green:#075b4e;--white:#fdfbf5;font-family:system-ui,-apple-system,'Noto Sans SC','Microsoft YaHei',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.58}a{color:var(--green);text-underline-offset:.19em}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit}button,select,input:not([type=range]){min-height:44px;border:1px solid #9baea5;border-radius:.55rem;padding:.38rem .68rem;background:var(--white);color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:#188b78;background:#e4f5eb}button:disabled{opacity:.53;cursor:not-allowed}:focus-visible{outline:3px solid #ba6417;outline-offset:3px}input[type=range]{width:100%;accent-color:#157b69;min-height:32px;margin:0}.wrap{width:min(1220px,100% - 2rem);margin-inline:auto}.mast{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:1rem}.kicker{font-size:.86rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--green)}.hero{padding:clamp(1.45rem,4vw,3.3rem) 0 1.2rem}.hero h1{font-size:clamp(2rem,5.7vw,4.55rem);line-height:1.11;letter-spacing:-.045em;margin:.22em 0 .25em}.hero p{max-width:77ch;margin:.55rem 0}.hint{color:var(--muted);font-size:.94rem}.warning{background:#fff0ce;color:#563811;border-left:4px solid #b87820;border-radius:.25rem .6rem .6rem .25rem;padding:.58rem .83rem;margin:.75rem 0}.settings,.paper,.transport{background:var(--white);border:1px solid var(--line);border-radius:.9rem;padding:clamp(.78rem,2vw,1.2rem)}.row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}.fields{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:.65rem 0}.fields label{display:grid;gap:.18rem;color:var(--muted);font-size:.91rem;min-width:0}.fields label.grow{flex:1 1 15rem}.fields input,.fields select{max-width:100%;width:100%}.short{width:7.2rem}.transport{margin:1rem 0;display:grid;gap:.6rem}.transport .row{justify-content:space-between}.clock{font-variant-numeric:tabular-nums}.chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.32rem}.chapters button{font-size:.89rem;line-height:1.2;padding:.47rem .25rem;overflow-wrap:anywhere}.chapters button[aria-current=step]{background:#0e584c;color:white;border-color:#0e584c}.dark{background:var(--night);color:var(--on);border-radius:1rem;padding:clamp(.78rem,2.35vw,1.55rem);min-width:0}.dark .kicker,.dark a{color:var(--teal)}.dark .hint{color:var(--dim)}.dark button,.dark select{background:#24423e;color:var(--on);border-color:#648780}.dark button:hover:not(:disabled){background:#31554d}.dark :focus-visible{outline-color:var(--gold)}.dark h2{font-size:clamp(1.48rem,3.4vw,2.35rem);line-height:1.22;margin:.15rem 0}.dark p{margin:.43rem 0}.dark label{color:var(--dim)}.frameHead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.7rem}.frameHead>div{min-width:0}.frameHead .choice{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.arch{display:grid;gap:.35rem;margin:.9rem 0}.archLine{display:flex;flex-wrap:wrap;gap:.26rem;align-items:center}.archLabel{min-width:5.5rem;color:var(--dim);font-size:.88rem}.node{border-radius:.35rem;border:1px solid #48665f;padding:.18rem .44rem;font-size:.85rem;color:var(--dim)}.node.hot{border-color:var(--teal);background:#234b42;color:var(--teal);font-weight:750}.arrow{color:#a4bdb3}.formula{font-family:ui-monospace,monospace;color:var(--gold);font-size:.95rem;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:.85rem;margin-top:.95rem;align-items:start}.card{padding:.8rem;border:1px solid #45645e;border-radius:.76rem;background:var(--panel);min-width:0}.card h3,.paper h2{margin:0 0 .36rem}.scroller{overflow:auto;max-width:100%;border-radius:.35rem;scrollbar-color:#729c90 transparent}.scroller:focus-visible{outline-offset:-3px}table{border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums;text-align:center;width:max-content;min-width:100%;font-size:.92rem}th{font-weight:650;color:var(--dim);white-space:nowrap}th[scope=row]{text-align:left}td,th{padding:.21rem .34rem}td{background:#223d39}.tensor tr.selected td,.tensor tr.selected th{background:#31564d;color:#f6fff7}.heat td{padding:0;background:none}.heat th{font-size:.85rem}.heat button{width:100%;min-width:3.45rem;min-height:42px;padding:.2rem .32rem;font-size:.88rem;border:1px solid transparent;font-variant-numeric:tabular-nums}.heat button[data-level='0']{background:#172d31;color:#e6f1ec}.heat button[data-level='1']{background:#214347;color:#f3f8f2}.heat button[data-level='2']{background:#27595a;color:#f3f8f2}.heat button[data-level='3']{background:#307477;color:white}.heat button[data-level='4']{background:#61adaa;color:#0e2320}.heat button[data-level='5']{background:#91e6d6;color:#0e2320}.heat button[data-minus=true]{border-bottom-color:#ffc880}.heat button.is-masked{background:repeating-linear-gradient(135deg,#252e32 0 5px,#374348 5px 10px);color:#eef3e9}.heat button[aria-pressed=true]{border:2px solid var(--gold)}.heat button:hover:not(:disabled){filter:brightness(1.16)}.legend{font-size:.87rem;color:var(--dim);margin:.4rem 0}.gold{color:var(--gold)}.vector{display:flex;flex-wrap:wrap;gap:.28rem;margin:.38rem 0}.vector span{font: .88rem ui-monospace,monospace;padding:.25rem .33rem;border:1px solid #54726a;border-radius:.33rem;background:#233f3a;white-space:nowrap}.chips{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.42rem 0}.chips span,.chips button{border:1px solid #63877d;border-radius:.45rem;padding:.22rem .43rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.chips button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}.paper .chips span{border-color:#b1c4bb;background:#e4f1e8}.paper{margin:1rem 0}.nodesel{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}.nodesel select{max-width:100%}.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}.primary{background:#0e584c;color:#fff;border-color:#0e584c}.primary:hover:not(:disabled){color:var(--ink)}.rank{display:grid;gap:.42rem;margin:.6rem 0}.rankRow{display:grid;grid-template-columns:minmax(5.1rem,auto) minmax(2.6rem,1fr) minmax(5.1rem,auto);gap:.45rem;align-items:center;font-size:.91rem;font-variant-numeric:tabular-nums}.rankRow strong{overflow-wrap:anywhere}.rankRow meter{width:100%;height:1.25rem;accent-color:#087b6a}.rankRow span:last-child{text-align:right}.detailLine{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.error{border:2px solid #ad412c;padding:.75rem;background:#fff0e9;color:#692215;border-radius:.6rem;margin:.75rem 0}.foot{padding:1rem 0 2rem;border-top:1px solid var(--line);overflow-wrap:anywhere}details summary{cursor:pointer;font-weight:700}details p{margin:.55rem 0}.source{padding:.65rem 1rem;background:#fff0ce;color:#563811}section,article,aside{min-width:0}[hidden]{display:none!important}@media(max-width:800px){.grid,.results{grid-template-columns:minmax(0,1fr)}.chapters{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:420px){.wrap{width:calc(100% - 1.15rem)}.chapters{grid-template-columns:repeat(3,minmax(0,1fr))}.short{width:6.4rem}.card{padding:.56rem}}@media print{.transport,.settings,.frameHead .choice{display:none}.dark{print-color-adjust:exact}}</style>
+</head>
+<body>
+
+<style>
+.hero{padding:1rem 0 .6rem}.hero h1{font-size:clamp(1.8rem,4vw,3rem);margin:.4rem 0}.hero p{margin:.4rem 0}.hero .warning{margin:.5rem 0;padding:.5rem .75rem}.hero .hint{font-size:.83rem}.settings{padding:12px 18px}.transport{padding:12px 18px}.flowview{margin:1rem 0 .6rem;background:#091d1a;border:1px solid #365a51;border-radius:12px;overflow:hidden}.flowview canvas{display:block;width:100%;height:248px;cursor:crosshair}.flowview figcaption{padding:.5rem .8rem;font-size:.82rem;color:#bddad1;border-top:1px solid #29463e}.cross-link{margin:.6rem 0;padding:.45rem .7rem;border-left:3px solid #f1cb76;background:#203d35;color:#f3d994;font-size:.88rem}.tensor, .heat{font-variant-numeric:tabular-nums}
+@media(max-width:640px){.hero{padding-top:.8rem}.flowview canvas{height:232px}.settings,.transport{padding:10px}.hero .hint{font-size:.8rem}}
+</style>
+<header class='wrap mast'><a href='https://visualized-maths.pages.dev/'>← 返回可视化数学</a><span class='kicker'>论文图解 / 2017</span></header>
+<main class='wrap'>
+  <section class='hero' aria-labelledby='title'>
+    <div class='kicker'>Transformer · Attention Is All You Need</div>
+    <h1 id='title'>看一个 token 的向量旅程</h1>
+    <p>跟踪一行向量如何从字符查表、读入位置，再从其他 token 收集信息，最终变成下一 token 的概率。末段自动演示最多 3 步解码，支持关闭和手动逐步检查。</p>
+    <p class='hint'>原论文 Transformer base：encoder、decoder 各 6 层，8 头，d<sub>model</sub>=512。这里各 1 层、2 头，d<sub>model</sub>=8，每头 d<sub>k</sub>=d<sub>v</sub>=4，FFN 宽度 16。</p>
+    <div class='warning'><strong>人工词表、未训练的教学权重。</strong> 不具备语言或翻译能力；输出无意义或重复都是可能的，并非算法出错。</div>
+  </section>
+  <section class='settings' aria-label='输入与模型参数'>
+    <div class='row' id='presets'><strong>输入预设</strong></div>
+    <form id='form' class='fields'>
+      <label class='grow'>手动输入（首尾去空白，最多取 8 个字符）<input id='sourceText' type='text' value='我爱数学' autocomplete='off'></label>
+      <label class='short'>随机种子<input id='seed' type='number' min='0' max='4294967295' step='1' value='2027'></label>
+      <button type='submit'>应用输入 / 种子</button>
+    </form>
+    <div class='hint' id='sourceStatus'></div>
+    <noscript>请启用 JavaScript 以进行本地数值计算。</noscript>
+  </section>
+  <div id='error' class='error' role='alert' hidden></div>
+  <section class='transport' aria-label='播放控制'>
+    <div class='row'><div class='row'><button id='play' type='button'>暂停</button><button id='prev' type='button'>上一步</button><button id='next' type='button'>下一步</button><button id='restart' type='button'>重播</button></div><span id='clock' class='clock'></span></div>
+    <input id='scrub' aria-label='播放进度（秒）' type='range' min='0' max='30' step='0.01' value='0'>
+    <nav class='chapters' id='chapters' aria-label='十二阶段'></nav>
+  </section>
+  <section class='dark' aria-labelledby='phaseTitle'>
+    <div class='frameHead'><div><div id='stepNo' class='kicker'></div><h2 id='phaseTitle'></h2></div><div class='choice'><label for='att'>注意力</label><select id='att'><option value='enc'>Encoder 自注意力</option><option value='self'>Decoder 因果自注意力</option><option value='cross'>Decoder 交叉注意力</option></select><label for='head'>头</label><select id='head'><option value='0'>第 1 头</option><option value='1'>第 2 头</option></select></div></div>
+    <p id='phaseText'></p><p id='phaseFormula' class='formula'></p>
+    <figure class='flowview'><canvas id='flowCanvas' aria-label='当前 token 的嵌入坐标与注意力汇聚动态示意'></canvas><figcaption id='flowCaption'>线条与光点示意数据流；数值来自当前教学模型，不代表实际运算耗时。</figcaption></figure>
+    <div class='arch' id='arch' aria-label='原论文结构缩略图；此处每栈一层'></div>
+    <div class='cross-link'>Encoder 最终输出 ── K、V ──→ Decoder 交叉注意力 ←── Q ── Decoder 自注意力后的 Add &amp; Norm</div>
+    <p class='hint' id='route'></p>
+    <div class='chips' id='tokens' aria-label='选择查询 token'></div>
+    <div class='grid'>
+      <article class='card' aria-labelledby='heatTitle'>
+        <h3 id='heatTitle'>注意力矩阵</h3><p id='heatCaption' class='hint'></p>
+        <div class='scroller' id='heat' tabindex='0' aria-label='可横向滚动的注意力矩阵'></div>
+        <div class='legend' id='legend'></div>
+        <div id='cell' aria-label='矩阵格的数值分解'></div>
+      </article>
+      <article class='card' aria-labelledby='inspectTitle'>
+        <h3 id='inspectTitle'>向量与参数</h3>
+        <div class='nodesel'><label for='tensor'>查看</label><select id='tensor'></select></div>
+        <p id='tensorMeta' class='hint'></p>
+        <div class='scroller' id='matrix' tabindex='0' aria-label='可横向滚动的数值矩阵'></div>
+        <div id='vector'></div>
+      </article>
+    </div>
+  </section>
+  <section class='paper' aria-labelledby='decodeTitle'>
+    <h2 id='decodeTitle'>下一 token · 自回归解码</h2>
+    <p class='hint'>始终用当前 decoder 前缀最后一行的 logits；查询行选择仅用于观察。没有真实目标序列。每次选择后追加一个 token，遇 EOS 或累计 6 个就停止。</p>
+    <div class='results'>
+      <div><label><input id='autoDecode' type='checkbox' checked> 末段自动解码最多 3 步（遇 EOS 停止）</label><br><strong>当前 decoder 前缀</strong><div class='chips' id='prefix'></div><div class='fields'>
+        <label>解码方式<select id='mode'><option value='argmax'>Argmax（最高概率）</option><option value='sample'>温度采样</option></select></label>
+        <label class='short'>温度 T<input id='temp' type='number' min='0.1' max='3' step='0.1' value='1' disabled></label>
+      </div><div class='row'><button id='generate' class='primary' type='button'>生成一个 token</button><button id='reset' type='button'>重置 decoder 前缀</button></div><p id='generation' class='detailLine' aria-live='polite'></p></div>
+      <div><strong id='rankTitle'>词表概率 Top 5</strong><div id='rank' class='rank'></div><p id='rankSum' class='hint'></p></div>
+    </div>
+  </section>
+  <section class='paper' aria-label='实现与记号'>
+    <details><summary>实现口径：矩阵方向、教学简化与数值精度</summary>
+      <p>每行一个 token，右乘权重。嵌入表为词表大小×8，源端和目标端共享一个小词表及查表矩阵；输出投影独立且带偏置。注意力投影不带偏置，8 列按顺序切成两个 4 维头；拼接后右乘 8×8 的 W_O。FFN 依次右乘 8×16 和 16×8，均带偏置。</p>
+      <p>采用原论文 post-norm 结构的教学变体：每个子层都先做残差相加，再对每个 token 的 8 个特征做 LayerNorm。方差除以 8，ε=10⁻⁵；γ 恒为 1，β 恒为 0，是教学简化。原版还将两端嵌入与输出投影权重绑定；本页输出投影独立。没有 dropout、训练、梯度或编译器步骤。</p>
+      <p>先去首尾空白，再以 Unicode 码点切分，不是词或字素簇切分，也不是论文的 BPE 或真实 GPT 分词。词表含 &lt;UNK&gt;、&lt;BOS&gt;、&lt;EOS&gt;；空输入用单个 UNK，初始前缀注入 BOS。本玩具输出 softmax 不屏蔽特殊项，因此也可能再次生成 BOS 或 UNK；只有 EOS 会提早停止。</p>
+      <p>维度只编号，不给坐标指定人类可命名语义。seed 控制小幅均匀随机参数；采样也由 seed 与解码步号确定。表内数值为显示舍入，计算使用未舍入值。</p>
+    </details>
+  </section>
+</main>
+<footer class='wrap foot'><strong>官方来源：</strong><a href='https://arxiv.org/html/1706.03762v7'>Vaswani 等，《Attention Is All You Need》（arXiv:1706.03762）</a>。结构参照论文第 3 节与图 1；权重和输入示例仅用于教学。</footer>
+<script>(function(root, factory){
+  'use strict';
+  const api=factory();
+  if(typeof module==='object' && module.exports) module.exports=api;
+  if(root) root.AttentionModel=api;
+})(typeof window==='object' ? window : null, function(){
+  'use strict';
+  const D=8, H=2, K=4, F=16, LIMIT=8, STEPS=6, EPS=1e-5;
+  const PRESETS=Object.freeze(['我爱数学','猫坐垫子上','我们学习向量']);
+  const VOCAB=Object.freeze(['<UNK>','<BOS>','<EOS>',...new Set(Array.from(PRESETS.join('')+'你好世界看星空'))]);
+  const ids=new Map(VOCAB.map((s,i)=>[s,i]));
+  const UNK=0, BOS=1, EOS=2;
+  const range=n=>Array.from({length:n},(_,i)=>i);
+  const matrix=(r,c,fn)=>range(r).map(i=>range(c).map(j=>fn(i,j)));
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  function seedValue(s){const n=Number(s);return Number.isFinite(n)?n>>>0:2027;}
+  function random(seed){
+    let a=seedValue(seed);
+    return function(){a=(a+0x6d2b79f5)>>>0;let x=Math.imul(a^(a>>>15),a|1);x^=x+Math.imul(x^(x>>>7),x|61);return ((x^(x>>>14))>>>0)/4294967296;};
+  }
+  function makeWeights(seed=2027){
+    const rng=random(seed);
+    const w=(r,c,s)=>matrix(r,c,()=> (rng()*2-1)*s);
+    const att=()=>({q:w(D,D,.46),k:w(D,D,.46),v:w(D,D,.46),o:w(D,D,.46)});
+    const ff=()=>({one:w(D,F,.38),b1:w(1,F,.09)[0],two:w(F,D,.32),b2:w(1,D,.09)[0]});
+    return {seed:seedValue(seed),embed:w(VOCAB.length,D,.52),enc:att(),encFF:ff(),self:att(),cross:att(),decFF:ff(),out:w(D,VOCAB.length,.55),outBias:w(1,VOCAB.length,.1)[0],norm:{gamma:range(D).map(()=>1),beta:range(D).map(()=>0),eps:EPS}};
+  }
+  function tokenize(text){
+    // Iterate Unicode code points, not UTF-16 code units or grapheme clusters.
+    const chars=[];let truncated=false;
+    for(const ch of String(text==null?'':text).trim()){
+      if(chars.length===LIMIT){truncated=true;break;}
+      chars.push(ch);
+    }
+    const empty=!chars.length;
+    const tokenIds=empty?[UNK]:chars.map(ch=>ids.has(ch)?ids.get(ch):UNK);
+    return {chars:empty?['∅']:chars,ids:tokenIds,labels:tokenIds.map(i=>VOCAB[i]),empty,truncated};
+  }
+  function embed(ids,table){
+    const lookup=ids.map(id=>table[id].slice());
+    const scaled=lookup.map(row=>row.map(x=>x*Math.sqrt(D)));
+    const position=matrix(ids.length,D,(p,d)=>{
+      const angle=p/Math.pow(10000,2*Math.floor(d/2)/D);
+      return d%2?Math.cos(angle):Math.sin(angle);
+    });
+    return {lookup,scaled,position,output:scaled.map((row,i)=>row.map((x,j)=>x+position[i][j]))};
+  }
+  function linear(x,w,b){return x.map(row=>w[0].map((_,j)=>row.reduce((s,v,i)=>s+v*w[i][j],0)+(b?b[j]:0)));}
+  function softmax(row){
+    const max=Math.max(...row);
+    if(!Number.isFinite(max)) throw new Error('softmax 没有可用的有限分数');
+    const exp=row.map(x=>x===-Infinity?0:Math.exp(x-max));
+    const total=sum(exp);
+    if(!Number.isFinite(total)||total<=0) throw new Error('softmax 归一化失败');
+    return exp.map(x=>x/total);
+  }
+  function attention(query, memory, w, causal=false){
+    const qAll=linear(query,w.q), kAll=linear(memory,w.k), vAll=linear(memory,w.v);
+    const heads=range(H).map(h=>{
+      const slice=x=>x.map(row=>row.slice(h*K,(h+1)*K));
+      const q=slice(qAll), k=slice(kAll), v=slice(vAll);
+      const dot=matrix(q.length,k.length,(i,j)=>sum(q[i].map((x,d)=>x*k[j][d])));
+      const scaled=dot.map(row=>row.map(x=>x/Math.sqrt(K)));
+      const mask=matrix(q.length,k.length,(i,j)=>causal&&j>i);
+      const scores=scaled.map((row,i)=>row.map((x,j)=>mask[i][j]?-Infinity:x));
+      const prob=scores.map(softmax);
+      const value=linear(prob,v);
+      return {q,k,v,dot,scaled,mask,scores,prob,value};
+    });
+    const concat=query.map((_,i)=>heads.flatMap(h=>h.value[i]));
+    return {query,memory,qAll,kAll,vAll,heads,concat,output:linear(concat,w.o),causal};
+  }
+  function cell(att,h,i,j){
+    const a=att.heads[h];
+    return {terms:a.q[i].map((x,d)=>x*a.k[j][d]), dot:a.dot[i][j],divisor:Math.sqrt(K), scaled:a.scaled[i][j],masked:a.mask[i][j],score:a.scores[i][j],weight:a.prob[i][j],v:a.v[j],contribution:a.v[j].map(x=>a.prob[i][j]*x),weightedRow:a.value[i],rowSum:sum(a.prob[i])};
+  }
+  function addNorm(x,y,p){
+    const added=x.map((row,i)=>row.map((v,j)=>v+y[i][j]));
+    const mean=added.map(row=>sum(row)/D);
+    const variance=added.map((row,i)=>sum(row.map(v=>(v-mean[i])**2))/D);
+    const output=added.map((row,i)=>row.map((v,j)=>p.gamma[j]*(v-mean[i])/Math.sqrt(variance[i]+p.eps)+p.beta[j]));
+    return {input:x,branch:y,added,mean,variance,output};
+  }
+  function ffn(x,p){
+    const hidden=linear(x,p.one,p.b1);
+    const relu=hidden.map(row=>row.map(v=>Math.max(0,v)));
+    return {hidden,relu,output:linear(relu,p.two,p.b2)};
+  }
+  function temperature(v){const t=Number(v);return Number.isFinite(t)?Math.max(.1,Math.min(3,t)):1;}
+  function readout(logits,temp=1){
+    const t=temperature(temp), prob=softmax(logits.map(x=>x/t));
+    const ranked=prob.map((p,id)=>({id,token:VOCAB[id],p,logit:logits[id]})).sort((a,b)=>b.p-a.p||a.id-b.id);
+    return {temperature:t,prob,ranked,top:ranked.slice(0,5),total:sum(prob),topTotal:sum(ranked.slice(0,5).map(x=>x.p))};
+  }
+  function forward(text,prefix,w,temp=1){
+    if(!Array.isArray(prefix)||!prefix.length||prefix.length>STEPS+1||prefix[0]!==BOS||prefix.some(id=>!Number.isInteger(id)||id<0||id>=VOCAB.length)) throw new Error('decoder 前缀无效');
+    const src=tokenize(text), target={ids:prefix.slice(),labels:prefix.map(id=>VOCAB[id])};
+    const e=embed(src.ids,w.embed), d=embed(target.ids,w.embed);
+    const ea=attention(e.output,e.output,w.enc), en=addNorm(e.output,ea.output,w.norm);
+    const ef=ffn(en.output,w.encFF), enc=addNorm(en.output,ef.output,w.norm);
+    const sa=attention(d.output,d.output,w.self,true), sn=addNorm(d.output,sa.output,w.norm);
+    const ca=attention(sn.output,enc.output,w.cross), cn=addNorm(sn.output,ca.output,w.norm);
+    const df=ffn(cn.output,w.decFF), dec=addNorm(cn.output,df.output,w.norm);
+    const logits=linear(dec.output,w.out,w.outBias);
+    return {src,target,embeddings:{enc:e,dec:d},att:{enc:ea,self:sa,cross:ca},encoder:{attNorm:en,ff:ef,ffNorm:enc},decoder:{selfNorm:sn,crossNorm:cn,ff:df,ffNorm:dec},logits,readout:readout(logits[logits.length-1],temp)};
+  }
+  function choose(trace,mode,seed,step){
+    const draw=mode==='sample'?random((seedValue(seed)^Math.imul(step+1,0x9e3779b9))>>>0)():null;
+    let id=trace.readout.ranked[0].id;
+    if(draw!==null){
+      let c=0;
+      for(let j=0;j<trace.readout.prob.length;j++){
+        const p=trace.readout.prob[j];if(p>0) id=j;
+        c+=p;if(draw<c) break;
+      }
+    }
+    return {id,token:VOCAB[id],p:trace.readout.prob[id],draw,mode:draw===null?'argmax':'sample',temperature:trace.readout.temperature,prefix:trace.target.ids.slice()};
+  }
+  function clampIndex(i,n){const v=Number(i);return Number.isFinite(v)?Math.max(0,Math.min(n-1,Math.trunc(v))):0;}
+  return Object.freeze({D,H,K,F,LIMIT,STEPS,EPS,PRESETS,VOCAB,UNK,BOS,EOS,makeWeights,tokenize,softmax,forward,cell,choose,temperature,seedValue,clampIndex});
+});</script>
+<script>(function(){
+  'use strict';
+  const $=id=>document.getElementById(id), M=window.AttentionModel;
+  const stages=[
+    ['分词','字符 → token id','先去除首尾空白，再按 Unicode 码点取最多 8 项。查不到的映射为 UNK；decoder 起始时只有 BOS，不读取未来答案。','字符 → 小词表 id（从 0 编号）'],
+    ['嵌入','用 id 查一行向量','每个 id 对应嵌入表的一行。输入和 decoder 前缀共用这张人工嵌入表。8 个坐标只是计算维度。','E[id, :] ∈ ℝ⁸；送入位置相加前乘 √8'],
+    ['位置','向量中加入位置信号','两端均从位置 0 开始。偶数坐标用 sin，奇数坐标用 cos；同一对共享频率，各位置独立计算。','X[p,d] = √8 · E[id,d] + PE[p,d]；角度 = p / 10000^(2⌊d/2⌋/8)'],
+    ['Q / K / V','三个线性投影','Q 是查询，K 是用来比较的键，V 是被聚合的值。各右乘独立的 8×8 矩阵，再沿列切成两个头。','Q = X_q W_Q，K = X_kv W_K，V = X_kv W_V'],
+    ['点积','查询与键逐项相乘','每格是一对行向量的点积。左边选格，检查 4 项乘积；行是查询，列是键。','D[i,j] = Σ_d Q[i,d] · K[j,d]'],
+    ['缩放 / 掩码','除以 √4，再遮住未来','缩放控制点积的尺度。只有 decoder 自注意力把未来位置 j > i 的有效分数设为 −∞；交叉注意力可读取全部 encoder 位置。','S[i,j] = D[i,j]/√4 + M[i,j]，M ∈ {0, −∞}'],
+    ['Softmax','把同一行变成分布','先减去该行最大有效分数，再指数化、按行归一。遮住的位置指数严格为零。每行独立归一，而不是整张图归一。','A[i,j] = exp(S[i,j] − max S[i,:]) / Σₗ exp(S[i,l] − max S[i,:])'],
+    ['加权 V','汇总各位置的值','一个格的贡献是标量权重乘以该列的 V 向量；同一行所有贡献相加，得到这个头的输出。','Z[i,:] = Σ_j A[i,j] · V[j,:]'],
+    ['多头','两头拼接，再投影','两个 4 维输出按列拼接为 8 维，再右乘 W_O。两个头不是做平均；切换头只改变观察对象。','MHA(X)[i,:] = concat(Z₁[i,:], Z₂[i,:]) W_O'],
+    ['残差 / FFN','相加，再做层归一化','每个子层都对相同位置做残差相加，然后 LayerNorm。FFN 对每行共用一套参数，先扩到 16 维、ReLU，再缩回 8 维。','LN(x + Sublayer(x))；FFN(x) = ReLU(xW₁ + b₁)W₂ + b₂'],
+    ['词表','从 decoder 最后一行到词表','所有 decoder 行都计算 logits，但解码读取前缀最后一行。概率来自全词表 softmax；下方仅列概率最大的五项。','logits = X_dec W_vocab + b_vocab；P = softmax(logits_last / T)'],
+    ['解码','选择一个 token，追加到前缀','可取最大概率，或按温度后的完整分布采样。末段默认自动追加最多 3 项，也可关闭自动并逐个生成；每次都重新计算。','prefix ← prefix + [next id]；EOS 或 6 个新 token 后停止']
+  ];
+  const slice=2.5,duration=stages.length*slice;
+  const s={ready:false,wanted:true,time:0,error:null,text:'我爱数学',seed:2027,mode:'argmax',temp:1,kind:'enc',head:0,i:0,j:0,prefix:[],history:[],trace:null,w:null,view:'',auto:true};
+  let raf=0,anchor=null,lastStage=-1;
+  let descriptors=[];
+  const S=()=>Math.min(stages.length-1,Math.floor(s.time/slice));
+  const active=()=>s.ready&&s.wanted&&!document.hidden&&s.time<duration&&!s.error;
+  function state(){return {ready:s.ready,playing:!!active(),duration,time:s.time,error:s.error,stage:S(),attention:s.kind,head:s.head,query:s.i,key:s.j,text:s.text,seed:s.seed,mode:s.mode,temperature:s.temp,prefix:s.prefix.slice(),generated:s.history.map(x=>x.id),stopped:stopped()};}
+  function fail(e){
+    s.error=e instanceof Error?e.message:String(e);s.ready=false;s.wanted=false;
+    cancelAnimationFrame(raf);raf=0;anchor=null;
+    if($('error')){$('error').hidden=false;$('error').textContent='暂时无法显示计算结果：'+s.error+'。请检查输入并尝试重新应用；若问题仍在，请刷新页面。';}
+    if($('play')) updateClock();
+    if($('generate')) $('generate').disabled=true;
+  }
+  function guard(fn){return (...args)=>{try{return fn(...args);}catch(e){fail(e);return state();}};}
+  function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
+  const fmt=(n,d=4)=>n===-Infinity?'−∞':Number.isFinite(n)?(Math.abs(n)<.5*10**(-d)?(0).toFixed(d):n.toFixed(d)):'—';
+  const pct=x=>(x*100).toFixed(2)+'%';
+  const label=(tokens,i)=>`${i} · ${tokens[i]}`;
+  function vec(title,values,d=4){
+    const box=el('div');box.append(el('div',title,'hint'));const row=el('div',null,'vector');
+    values.forEach((v,i)=>row.append(el('span',`${i}: ${fmt(v,d)}`)));box.append(row);return box;
+  }
+  function queryLabels(){return s.kind==='enc'?s.trace.src.labels:s.trace.target.labels;}
+  function keyLabels(){return s.kind==='self'?s.trace.target.labels:s.trace.src.labels;}
+  function normalizeSelection(){s.i=M.clampIndex(s.i,queryLabels().length);s.j=M.clampIndex(s.j,keyLabels().length);s.head=M.clampIndex(s.head,M.H);}
+  function stopped(){return s.history.length>=6||(s.history.length>0&&s.history[s.history.length-1].id===2);}
+  function recalc(){
+    const next=M.forward(s.text,s.prefix,s.w,s.mode==='sample'?s.temp:1);
+    s.trace=next;normalizeSelection();s.ready=true;s.error=null;$('error').hidden=true;
+  }
+  function addButton(parent,text,fn){const b=el('button',text);b.type='button';b.addEventListener('click',guard(fn));parent.append(b);return b;}
+  function syncFields(){
+    $('sourceText').value=s.text;$('seed').value=s.seed;$('mode').value=s.mode;$('temp').value=s.temp;$('temp').disabled=s.mode!=='sample';
+    $('att').value=s.kind;$('head').value=s.head;
+  }
+  function setParams(p={}){
+    const text=p.text===undefined?s.text:String(p.text), seed=p.seed===undefined?s.seed:M.seedValue(p.seed);
+    const reset=!!p.resetPrefix||seed!==s.seed||text!==s.text||!s.w;
+    const kind=p.attention===undefined?p.kind:p.attention;
+    const switched=Object.hasOwn(s.trace?s.trace.att:{enc:1,self:1,cross:1},kind)&&s.kind!==kind;
+    if(switched){s.kind=kind;s.view='';s.i=kind==='enc'?0:Math.max(0,s.prefix.length-1);s.j=0;}
+    if(p.mode!==undefined)s.mode=p.mode==='sample'?'sample':'argmax';
+    if(p.temperature!==undefined||p.temp!==undefined)s.temp=M.temperature(p.temperature??p.temp);
+    if(!s.w||seed!==s.seed)s.w=M.makeWeights(seed);
+    s.text=text;s.seed=seed;
+    if(reset){s.prefix=[M.BOS];s.history=[];s.i=0;s.j=0;}
+    if(p.head!==undefined)s.head=p.head;
+    if(p.query!==undefined)s.i=p.query;
+    if(p.key!==undefined)s.j=p.key;
+    recalc();syncFields();render();return state();
+  }
+  function updateClock(){
+    $('play').textContent=s.wanted&&s.time<duration?'暂停':s.time>=duration?'从头播放':'继续播放';
+    $('play').disabled=!s.ready;
+    $('prev').disabled=!s.ready||(s.time===0);
+    $('next').disabled=!s.ready||s.time>=duration;
+    $('restart').disabled=!s.ready;
+    $('scrub').disabled=!s.ready;
+    $('scrub').value=s.time;
+    $('scrub').setAttribute('aria-valuetext',`${fmt(s.time,1)} 秒，${stages[S()][0]}`);
+    $('clock').textContent=`${fmt(s.time,1)} / ${duration} 秒${s.time>=duration?' · 已到末帧':''}`;
+  }
+  function tick(ts){
+    raf=0;if(!active()){anchor=null;return;}
+    if(anchor!==null)s.time=Math.min(duration,s.time+Math.max(0,(ts-anchor)/1000));
+    anchor=ts;if(s.time>=duration)s.wanted=false;
+    if(s.auto&&s.time>=27.6){const target=Math.min(3,Math.floor((s.time-27.6)/.8)+1);while(s.history.length<target&&!stopped())generate();}
+    if(S()!==lastStage)render();else {updateClock();drawFlow();}
+    schedule();
+  }
+  function schedule(){
+    if(active()){if(!raf)raf=requestAnimationFrame(guard(tick));}
+    else{if(raf)cancelAnimationFrame(raf);raf=0;anchor=null;}
+  }
+  function seek(t){
+    const n=Number(t);if(!Number.isFinite(n))return state();
+    s.time=Math.max(0,Math.min(duration,n));s.wanted=false;anchor=null;
+    if(s.ready)render();schedule();return state();
+  }
+  function replay(){if(!s.ready)return state();s.time=0;s.wanted=true;anchor=null;if(s.auto){s.prefix=[M.BOS];s.history=[];recalc();}render();schedule();return state();}
+  function generate(){
+    if(!s.ready||stopped())return state();
+    const decision=M.choose(s.trace,s.mode,s.seed,s.history.length);
+    s.prefix.push(decision.id);s.history.push(decision);
+    if(s.kind!=='enc'){s.i=s.prefix.length-1;s.j=s.kind==='self'?s.i:0;}
+    recalc();render();return state();
+  }
+  function drawArch(stage){
+    const root=$('arch');root.replaceChildren();
+    const paths=[['Encoder',[['inputE','输入 + 位置'],['enc','自注意力'],['en','Add & Norm'],['ef','FFN'],['eo','Add & Norm']]],['Decoder',[['inputD','前缀 + 位置'],['self','掩码注意力'],['sn','Add & Norm'],['cross','交叉注意力'],['cn','Add & Norm'],['df','FFN'],['do','Add & Norm'],['out','线性 + Softmax']]]];
+    const activeNodes=stage<=2?(s.kind==='enc'?['inputE']:['inputD']):stage<=8?(s.kind==='cross'?['eo','cross']:[s.kind]):stage===9?(s.kind==='enc'?['en','ef','eo']:['sn','cn','df','do']):stage===10?['do','out']:['out','inputD'];
+    for(const [name,nodes] of paths){
+      const line=el('div',null,'archLine');line.append(el('strong',name,'archLabel'));
+      nodes.forEach(([id,text],i)=>{if(i)line.append(el('span','→','arrow'));const n=el('span',text,'node');if(activeNodes.includes(id)){n.classList.add('hot');n.setAttribute('aria-current','true');}line.append(n);});
+      root.append(line);
+    }
+  }
+  function drawTokens(){
+    const root=$('tokens');root.replaceChildren(el('strong','查询行'));
+    const q=queryLabels();q.forEach((t,i)=>{
+      const b=addButton(root,label(q,i),()=>{s.i=i;drawSelection();$('tokens').querySelectorAll('button')[i]?.focus({preventScroll:true});});
+      b.setAttribute('aria-pressed',i===s.i);
+    });
+  }
+  function heatMode(stage){return stage===4?'dot':stage===5?'scores':'prob';}
+  function drawFlow(){
+    if(!s.ready||!s.trace)return;
+    const canvas=$('flowCanvas'),rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+    if(w<1||h<1)return;
+    const g=canvas.getContext('2d');if(!g)return;
+    const dpr=Math.min(2,devicePixelRatio||1),bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+    if(canvas.width!==bw)canvas.width=bw;if(canvas.height!==bh)canvas.height=bh;
+    g.setTransform(bw/w,0,0,bh/h,0,0);g.clearRect(0,0,w,h);
+    g.font='12px system-ui';g.textBaseline='middle';g.textAlign='left';
+    const text=(str,x,y,color='#d7e9dd')=>{g.fillStyle=color;g.fillText(str,x,y);};
+    const point=(x,y,r,color)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill();};
+    const stage=S(),pad=w<450?16:34,span=w-2*pad;
+    if(stage<3){
+      const e=s.trace.embeddings[s.kind==='enc'?'enc':'dec'],row=stage===1?e.scaled[s.i]:stage===2?e.output[s.i]:e.lookup[s.i],labels=queryLabels();
+      text(`${labels[s.i]} · id ${(s.kind==='enc'?s.trace.src.ids:s.trace.target.ids)[s.i]} → 8 维${stage===2?'（已加入位置）':'嵌入'}`,pad,24,'#f1cb76');
+      const scale=Math.max(2,...row.map(Math.abs)),cell=span/8,zero=131;
+      g.strokeStyle='#526d62';g.beginPath();g.moveTo(pad,zero);g.lineTo(w-pad,zero);g.stroke();
+      row.forEach((v,d)=>{
+        const x=pad+(d+.5)*cell,shown=stage===0?1:Math.min(1,(s.time-stage*slice)/1.5+.1),height=v/scale*64*shown;
+        g.fillStyle=v<0?'#d7ad6c':'#7ad6c2';g.fillRect(x-cell*.24,zero-Math.max(0,height),cell*.48,Math.abs(height));
+        g.textAlign='center';text('d'+d,x,211,'#abc7bc');text(fmt(v,2),x,v<0?zero-height+14:zero-height-13,'#ecf5eb');
+      });
+      g.textAlign='left';return;
+    }
+    if(stage>=10){
+      text('当前 decoder 最后一行 → 全词表概率',pad,22,'#f1cb76');
+      const barX=pad+Math.min(85,w*.25),barW=Math.max(20,w-pad-barX-61);
+      s.trace.readout.top.forEach((r,j)=>{const y=54+j*35;g.textAlign='left';text(r.token,pad,y);g.fillStyle='#1e3d34';g.fillRect(barX,y-6,barW,12);g.fillStyle='#7ad6c2';g.fillRect(barX,y-6,barW*r.p,12);text(pct(r.p),barX+barW+7,y,'#f1cb76');});return;
+    }
+    const a=s.trace.att[s.kind].heads[s.head],keys=keyLabels(),labels=queryLabels(),qy=h-48,qx=w/2;
+    text(`第 ${s.head+1} 头 · 查询 ${labels[s.i]} → 汇聚 V`,pad,20,'#f1cb76');
+    const positions=keys.map((_,j)=>pad+(j+.5)*span/keys.length);
+    a.prob[s.i].forEach((p,j)=>{
+      const x=positions[j],y=67,masked=a.mask[s.i][j],c1={x,y:y+52},c2={x:qx,y:qy-49};
+      g.strokeStyle=masked?'#a8796a':`rgba(122,214,194,${.18+.8*p})`;g.lineWidth=masked?1:.5+7*p;g.setLineDash(masked?[3,4]:[]);
+      g.beginPath();g.moveTo(x,y);g.bezierCurveTo(c1.x,c1.y,c2.x,c2.y,qx,qy);g.stroke();g.setLineDash([]);
+      if(p>0){const t=(s.time*.7+j/keys.length)%1,u=1-t,px=u*u*u*x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*qx,py=u*u*u*y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*qy;point(px,py,1.8+2.5*p,'#f1cb76');}
+      point(x,y,4,masked?'#a8796a':'#7ad6c2');g.textAlign='center';text(keys[j],x,43);text(masked?'×':pct(p),x,y+18,masked?'#c19b8d':'#9fbdaf');
+    });
+    point(qx,qy,9,'#f1cb76');g.textAlign='center';text('Σ A × V',qx,qy+24,'#f1cb76');g.lineWidth=1;g.textAlign='left';
+  }
+  function drawHeat(stage){
+    const key=heatMode(stage), A=s.trace.att[s.kind].heads[s.head], rows=queryLabels(), cols=keyLabels(), data=A[key];
+    $('heatTitle').textContent=key==='dot'?'点积矩阵':key==='scores'?'缩放与掩码矩阵':'注意力权重矩阵';
+    $('heatCaption').textContent=`${rows.length} 个查询 × ${cols.length} 个键 · 第 ${s.head+1} 头。点选一格查看真实数值。`;
+    $('legend').textContent=key==='prob'?'颜色越亮，权重越大（固定 0–1 色阶）；斜纹格被掩码，权重为 0。':'同一矩阵中绝对值越大越亮；金色底边表示负值。缩放后的掩码格记为 −∞。';
+    const table=el('table',null,'heat');table.setAttribute('aria-label','行是查询，列是键');
+    const thead=el('thead'), tr=el('tr');tr.append(el('th','Q↓ / K→'));cols.forEach((_,j)=>{const th=el('th',label(cols,j));th.scope='col';tr.append(th);});thead.append(tr);table.append(thead);
+    const denom=key==='prob'?1:Math.max(1e-12,...data.flat().filter(Number.isFinite).map(Math.abs));
+    const body=el('tbody');
+    data.forEach((row,i)=>{
+      const tr=el('tr'), th=el('th',label(rows,i));th.scope='row';tr.append(th);
+      row.forEach((n,j)=>{
+        const td=el('td');
+        const b=addButton(td,key==='prob'?fmt(n,3):fmt(n,2),()=>{s.i=i;s.j=j;drawSelection();$('heat').querySelector(`button[data-i='${i}'][data-j='${j}']`)?.focus({preventScroll:true});});
+        b.dataset.i=i;b.dataset.j=j;b.dataset.level=Number.isFinite(n)?String(Math.min(5,Math.round(5*Math.abs(n)/denom))):'0';
+        if(n<0&&Number.isFinite(n))b.dataset.minus='true';
+        if(A.mask[i][j]&&key!=='dot')b.classList.add('is-masked');
+        b.setAttribute('aria-pressed',s.i===i&&s.j===j);
+        b.setAttribute('aria-label',`查询 ${label(rows,i)}，键 ${label(cols,j)}，${fmt(n)}${A.mask[i][j]?'，因果掩码位置':''}`);
+        tr.append(td);
+      });body.append(tr);
+    });table.append(body);
+    $('heat').replaceChildren(table);
+  }
+  function drawCell(){
+    const root=$('cell'), c=M.cell(s.trace.att[s.kind],s.head,s.i,s.j);
+    root.replaceChildren();
+    root.append(el('p',`选格 Q ${label(queryLabels(),s.i)} → K ${label(keyLabels(),s.j)}`,'gold'));
+    root.append(el('p',`点积（显示已舍入）：${c.terms.map(x=>fmt(x)).join(' + ')} ≈ ${fmt(c.dot)}`,'detailLine'));
+    root.append(el('p',`缩放：${fmt(c.dot)} / √4 = ${fmt(c.scaled)}；有效分数 ${fmt(c.score)}${c.masked?'（未来位置）':''}`,'detailLine'));
+    root.append(el('p',`权重 ${fmt(c.weight,6)} · 此查询行权重之和 ${fmt(c.rowSum,6)}`,'detailLine'));
+    root.append(vec('该键的 V',c.v),vec('该格的贡献 A[i,j] × V[j,:]',c.contribution),vec('整行加权 V：对所有键的贡献求和',c.weightedRow));
+  }
+  function makeDescriptors(stage){
+    const t=s.trace,w=s.w,q=queryLabels(),k=keyLabels(),a=t.att[s.kind],h=a.heads[s.head],e=t.embeddings[s.kind==='enc'?'enc':'dec'];
+    const list=[], T=(id,name,data,rows,cols,axis)=>list.push({id,name,data,rows,cols,axis});
+    const QR=(id,name,data)=>T(id,name,data,q,null,'q');
+    const KR=(id,name,data)=>T(id,name,data,k,null,'k');
+    const emb=()=>{QR('lookup','查表 E[id]',e.lookup);QR('scaled','√8 × E[id]',e.scaled);QR('pos','sin / cos 位置矩阵',e.position);QR('input','两者相加 X',e.output);};
+    const QKV=()=>{QR('q','选中头 · Q',h.q);KR('k','选中头 · K',h.k);KR('v','选中头 · V',h.v);QR('qAll','完整 8 维 Q',a.qAll);KR('kAll','完整 8 维 K',a.kAll);KR('vAll','完整 8 维 V',a.vAll);QR('qIn','Q 投影输入',a.query);KR('kvIn','K/V 投影输入',a.memory);};
+    const norm=(id,name,n,rows,axis)=>{
+      T(id+'In',name+' · 残差输入',n.input,rows,null,axis);
+      T(id+'Branch',name+' · 子层输出',n.branch,rows,null,axis);
+      T(id+'Add',name+' · 相加',n.added,rows,null,axis);
+      T(id+'Stats',name+' · 行均值 / 方差',n.mean.map((m,i)=>[m,n.variance[i]]),rows,['均值','方差'],axis);
+      T(id+'Out',name+' · LN 输出',n.output,rows,null,axis);
+    };
+    const F=(id,name,ff,rows,axis)=>{
+      T(id+'Hidden',name+' · 线性 8→16',ff.hidden,rows,null,axis);
+      T(id+'Relu',name+' · 16 维 ReLU',ff.relu,rows,null,axis);
+      T(id+'Out',name+' · 线性 16→8',ff.output,rows,null,axis);
+    };
+    const logits=()=>{
+      const outCols=M.VOCAB;
+      T('logits','decoder 各行的完整 logits',t.logits,t.target.labels,outCols,'last');
+      T('prob','最后一行 · 完整词表概率',[t.readout.prob],[t.target.labels.at(-1)],outCols,'only');
+      T('decFinal','decoder 最终隐藏状态',t.decoder.ffNorm.output,t.target.labels,null,'last');
+    };
+    if(stage===0){
+      const rec=(caption,side,chars)=>list.push({id:side,name:caption,tokens:true,data:chars.map((ch,i)=>[i,ch,(side==='src'?t.src:t.target).ids[i],(side==='src'?t.src:t.target).labels[i]]),cols:['位置','字符 / 前缀项','id','词表项'],axis:(side==='src')===(s.kind==='enc')?'q':null});
+      rec('源端 · 字符 → id','src',t.src.chars);rec('目标端 · decoder 前缀','target',t.target.labels);emb();
+    }else if(stage<=2){emb();}
+    else if(stage<=6){
+      if(stage>=4){
+        const entries=[['dot','原始点积',h.dot],['scaledDot','除以 √4（尚未加掩码）',h.scaled],['scores','有效分数（已加掩码）',h.scores],['attProb','逐行 softmax',h.prob]];
+        const lead=stage===4?0:stage===5?2:3;
+        for(const [id,name,data] of [entries[lead],...entries.filter((_,i)=>i!==lead)])T(id,name,data,q,k.map((_,i)=>label(k,i)),'q');
+      }QKV();
+    }else if(stage===7){QR('weighted','选中头 · 加权 V',h.value);QKV();}
+    else if(stage===8){QR('concat','头 1 ∥ 头 2（8 维）',a.concat);QR('attOut','右乘 W_O（8 维）',a.output);a.heads.forEach((part,i)=>QR('z'+i,'第 '+(i+1)+' 头 · 加权 V',part.value));}
+    else if(stage===9){
+      const en=t.encoder,de=t.decoder, sr=t.src.labels, dr=t.target.labels;
+      const encGroup=()=>{norm('en','Encoder 注意力后',en.attNorm,sr,'srcRow');F('ef','Encoder FFN',en.ff,sr,'srcRow');norm('eo','Encoder FFN 后',en.ffNorm,sr,'srcRow');};
+      const decGroup=()=>{norm('sn','Decoder 掩码注意力后',de.selfNorm,dr,'decRow');norm('cn','Decoder 交叉注意力后',de.crossNorm,dr,'decRow');F('df','Decoder FFN',de.ff,dr,'decRow');norm('do','Decoder FFN 后',de.ffNorm,dr,'decRow');};
+      if(s.kind==='enc'){encGroup();decGroup();}else{decGroup();encGroup();}
+      const start=s.kind==='enc'?'enOut':s.kind==='self'?'snOut':'cnOut';list.unshift(...list.splice(list.findIndex(x=>x.id===start),1));
+    }else{logits();}
+    T('table','参数 · 共享嵌入表',w.embed,M.VOCAB);
+    for(const p of ['q','k','v','o'])T('W'+p,'参数 · 当前注意力 W_'+p.toUpperCase(),w[s.kind][p]);
+    const f=s.kind==='enc'?w.encFF:w.decFF;
+    T('W1','参数 · 本栈 FFN W₁',f.one);T('b1','参数 · 本栈 FFN b₁',[f.b1]);T('W2','参数 · 本栈 FFN W₂',f.two);T('b2','参数 · 本栈 FFN b₂',[f.b2]);
+    T('ln','参数 · LN γ 与 β（固定）',[w.norm.gamma,w.norm.beta],['γ','β']);
+    T('Wo','参数 · 词表投影 W_vocab',w.out,null,M.VOCAB);T('bo','参数 · 词表偏置 b_vocab',[w.outBias],null,M.VOCAB);
+    const defaults=['src','lookup','input','q','dot','scores','attProb','weighted','concat',list[0].id,'logits','prob'];
+    const preferred=defaults[stage], ix=list.findIndex(d=>d.id===preferred);
+    if(ix>0)list.unshift(...list.splice(ix,1));
+    return list;
+  }
+  function drawTensor(){
+    const d=descriptors.find(x=>x.id===s.view)||descriptors[0];
+    if(!d)return;
+    const isRow=['q','k','last','srcRow','decRow','only'].includes(d.axis);
+    const sel=d.axis==='k'?s.j:d.axis==='last'?d.data.length-1:d.axis==='only'?0:d.axis==='srcRow'?(s.kind==='enc'?s.i:s.kind==='cross'?s.j:0):d.axis==='decRow'?(s.kind==='enc'?d.data.length-1:s.i):s.i;
+    const n=d.data[0].length;
+    const special=d.id==='ln'?` · ε = ${M.EPS}，按 8 维计算总体方差`:(d.rows?' · 行按标签排列':' · 行索引为输入特征（偏置向量除外）');
+    $('tensorMeta').textContent=d.tokens?`${d.data.length} 项 · 位置与 id 均从 0 编号`:`${d.data.length} 行 × ${n} 列${special}`;
+    const table=el('table',null,'tensor'), tr=el('tr'), head=el('thead');
+    if(!d.tokens)tr.append(el('th','行 / 列'));
+    const cols=d.cols||Array.from({length:n},(_,i)=>`d${i}`);
+    cols.forEach(c=>{const th=el('th',c);th.scope='col';tr.append(th);});head.append(tr);table.append(head);
+    const body=el('tbody');
+    d.data.forEach((row,i)=>{
+      const tr=el('tr');if(isRow&&i===sel)tr.className='selected';
+      if(!d.tokens){const th=el('th',d.rows?label(d.rows,i):String(i));th.scope='row';tr.append(th);}
+      row.forEach(v=>tr.append(el('td',d.tokens?v:fmt(v,d.id==='prob'?6:4))));body.append(tr);
+    });table.append(body);$('matrix').replaceChildren(table);
+    const root=$('vector');root.replaceChildren();
+    if(isRow&&!d.tokens&&d.data[sel]&&n<=M.F)root.append(vec(`突出显示 · 第 ${sel} 行`,d.data[sel]));
+  }
+  function drawSelection(){
+    // Keep the heatmap DOM and its scroll position during cell selection.
+    $('heat').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===s.i&&+b.dataset.j===s.j));
+    drawTokens();drawCell();drawTensor();drawFlow();
+  }
+  function drawReadout(){
+    const t=s.trace,r=t.readout;const prefix=$('prefix');prefix.replaceChildren();
+    t.target.labels.forEach((tok,i)=>prefix.append(el('span',label(t.target.labels,i))));
+    $('generate').disabled=stopped();$('reset').disabled=!s.history.length;
+    const last=s.history.at(-1);
+    $('generation').textContent=last?`已追加 ${s.history.length}/${M.STEPS} 个；最近一次：${last.token}（id ${last.id}，当时 P=${pct(last.p)}，${last.draw===null?'argmax':'采样 u='+fmt(last.draw,6)}，T=${last.temperature}）。${stopped()?(last.id===M.EOS?' 遇到 EOS，已停止。':' 达到步数上限，已停止。'):''}`:'尚未生成；当前前缀只有 <BOS>。';
+    $('rankTitle').textContent=stopped()?'词表概率 Top 5 · 仅供查看（已停止）':'当前前缀的词表概率 Top 5';
+
+    const rank=$('rank');rank.replaceChildren();
+    r.top.forEach(({id,token,p,logit},i)=>{
+      const row=el('div',null,'rankRow');
+      const name=`${i+1}. ${token} · id ${id}`;
+      const bar=el('progress');bar.max=1;bar.value=p;bar.setAttribute('aria-label',name+' 的概率');
+      row.append(el('span',name),bar,el('span',pct(p)),el('small',`logit ${fmt(logit)}`,'hint'));
+      rank.append(row);
+    });
+    $('rankSum').textContent=`读取前缀第 ${t.target.ids.length-1} 行 · T=${r.temperature} · Top 5 合计 ${pct(r.topTotal)} · 全词表合计 ${pct(r.total)}`;
+  }
+  function render(){
+    const stage=S(), [name,title,description,formula]=stages[stage];
+    if(stage!==lastStage)s.view='';
+    $('stepNo').textContent=`阶段 ${stage+1} / ${stages.length} · ${name}`;
+    $('phaseTitle').textContent=title;
+    $('phaseText').textContent=description;
+    $('phaseFormula').textContent=formula;
+    $('route').textContent=s.kind==='enc'?'Encoder 自注意力：Q、K、V 都来自加入位置后的源端嵌入。':s.kind==='self'?'Decoder 因果自注意力：Q、K、V 都来自加入位置后的前缀嵌入，每行只能读取自己及更早的位置。':'Decoder 交叉注意力：Q 来自 decoder 自注意力后的 Add & Norm，K、V 来自 encoder 的最终输出。';
+    const src=s.trace.src;
+    const unknown=src.ids.filter(id=>id===M.UNK).length;
+    $('sourceStatus').textContent=src.empty?'输入为空，使用一个 <UNK>。':`源端 ${src.ids.length} 个 token，${unknown} 个映射为 <UNK>。${src.truncated?`只保留前 ${M.LIMIT} 个 Unicode 码点。`:''}`;
+    Array.from($('chapters').children).forEach((b,i)=>{
+      if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    });
+    drawArch(stage);drawTokens();drawHeat(stage);drawCell();
+    descriptors=makeDescriptors(stage);
+    if(!descriptors.some(d=>d.id===s.view))s.view=descriptors[0].id;
+    const select=$('tensor');
+    select.replaceChildren(...descriptors.map(d=>{const option=el('option',d.name);option.value=d.id;return option;}));
+    select.value=s.view;
+    drawTensor();drawReadout();
+    lastStage=stage;updateClock();drawFlow();
+  }
+  function pause(){
+    s.wanted=false;schedule();updateClock();return state();
+  }
+  function play(){
+    if(!s.ready)return state();
+    if(s.time>=duration)return replay();
+    if(!s.wanted){s.wanted=true;anchor=null;}
+    updateClock();schedule();return state();
+  }
+  function step(direction=1){
+    if(!s.ready)return state();
+    const delta=Number(direction);
+    if(!Number.isFinite(delta)||delta===0)return pause();
+    const index=s.time>=duration?stages.length:S();
+    return seek((index+Math.sign(delta))*slice);
+  }
+  function resetPrefix(){return setParams({resetPrefix:true});}
+  function bind(){
+    const on=(id,type,fn)=>$(id).addEventListener(type,guard(fn));
+    M.PRESETS.forEach(text=>addButton($('presets'),text,()=>setParams({text,seed:$('seed').value})));
+    stages.forEach(([name],i)=>addButton($('chapters'),`${i+1}. ${name}`,()=>seek(i*slice)));
+    on('form','submit',event=>{
+      event.preventDefault();
+      return setParams({text:$('sourceText').value,seed:$('seed').value});
+    });
+    on('play','click',()=>s.wanted&&s.time<duration?pause():play());
+    on('prev','click',()=>step(-1));
+    on('next','click',()=>step(1));
+    on('restart','click',replay);
+    on('scrub','input',event=>seek(event.currentTarget.value));
+    on('att','change',event=>setParams({attention:event.currentTarget.value}));
+    on('head','change',event=>setParams({head:event.currentTarget.value}));
+    on('tensor','change',event=>{s.view=event.currentTarget.value;drawTensor();});
+    on('mode','change',event=>setParams({mode:event.currentTarget.value}));
+    on('temp','change',event=>setParams({temperature:event.currentTarget.value}));
+    on('generate','click',generate);
+    on('reset','click',resetPrefix);
+    on('autoDecode','change',event=>{s.auto=event.currentTarget.checked;});
+    $('flowCanvas').addEventListener('click',guard(event=>{
+      if(S()<3||S()>=10)return;
+      const r=event.currentTarget.getBoundingClientRect();if(event.clientY-r.top>105)return;
+      const pad=r.width<450?16:34,keys=keyLabels();s.j=M.clampIndex(Math.floor((event.clientX-r.left-pad)/(r.width-2*pad)*keys.length),keys.length);drawSelection();
+    }));
+    document.addEventListener('visibilitychange',guard(()=>{anchor=null;schedule();updateClock();}));
+    window.addEventListener('resize',guard(drawFlow));
+  }
+  window.__demo=Object.freeze({
+    state,seek:guard(seek),replay:guard(replay),play:guard(play),pause:guard(pause),
+    step:guard(step),setParams:guard(setParams),generate:guard(generate),resetPrefix:guard(resetPrefix)
+  });
+  guard(()=>{
+    if(!M)throw new Error('AttentionModel 未加载');
+    bind();setParams();schedule();
+  })();
+})();
+</script>
+</body>
+</html>

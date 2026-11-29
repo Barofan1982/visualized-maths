@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>仙女座 · 广告候选检索</title><style>
+:root{color-scheme:light;--paper:#f4efe4;--sheet:#fffbf2;--ink:#182822;--muted:#4e6158;--line:#d7cfbf;--dark:#102621;--deep:#0a1a17;--cyan:#82ead9;--gold:#f4ce7e;--pine:#115b52;--soft:#e6f0e9;--round:18px;font-family:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.55}*{box-sizing:border-box}body{margin:0}button,input,select,output{font:inherit}button,select{cursor:pointer}button,input,select,a{-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #197e72;outline-offset:3px}button:disabled{cursor:default;opacity:.48}button{color:inherit}a{color:#0c604e;text-underline-offset:.2em}p{margin:.55rem 0}h1,h2,h3{line-height:1.22;margin:0}h1{letter-spacing:-.045em;font:650 clamp(2.2rem,6vw,4.65rem)/1.04 Georgia,'Songti SC',serif}h2{font-size:clamp(1.22rem,2.2vw,1.66rem)}h3{font-size:1.08rem}figure{margin:0}small,.small{font-size:.875rem}.mono,output,time,.metric b,.score,.node-no{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.wrap{width:min(1260px,calc(100% - 36px));margin-inline:auto}.eyebrow{font-size:.82rem;letter-spacing:.14em;font-weight:760;text-transform:uppercase;color:var(--pine)}.mast{padding:1rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:.75rem 1rem;align-items:center;flex-wrap:wrap}.mast a{font-weight:720}.hero{padding:2.25rem 0 1.55rem}.hero .eyebrow{margin:0 0 .42rem}.hero .intro{max-width:69ch;margin:.78rem 0 0;color:var(--muted)}.pill{display:inline-block;padding:.2rem .63rem;border-radius:99px;border:1px solid #c9d8ce;background:#ebf1e8;color:#174d43;font-size:.83rem;font-weight:700}.toolbar,.inspect,.results,.architecture,.explain{background:var(--sheet);border:1px solid var(--line);border-radius:var(--round);padding:clamp(.85rem,2vw,1.35rem);min-width:0}.toolbar{display:grid;gap:.8rem;margin-bottom:1rem}.toolbar-top,.sections-head,.detail-head,.transport,.personas,.mode-switch,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}.toolbar-top,.sections-head,.detail-head{justify-content:space-between;align-items:baseline}.mode-switch button,.personas button,.btn{border:1px solid #b9c8bf;border-radius:9px;padding:.43rem .72rem;background:var(--sheet);min-height:42px;font-weight:660}.mode-switch button[aria-pressed=true],.personas button[aria-pressed=true],.btn.primary{background:var(--pine);color:white;border-color:var(--pine)}.mode-switch button:hover:not([aria-pressed=true]),.personas button:hover:not([aria-pressed=true]),.btn:hover:not(:disabled):not(.primary){background:var(--soft)}.toolbar-controls{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.5rem .85rem}.sl,.select-wrap{min-width:0;display:grid;gap:.2rem}.sl span{display:flex;justify-content:space-between;gap:.25rem}.sl output{color:var(--pine);font-weight:720}.sl input,.timeline input{margin:0;width:100%;accent-color:#177567;cursor:pointer;min-height:27px}.select-wrap select,.id-form input{width:100%;min-width:0;border:1px solid #b6c4b8;border-radius:8px;background:#fffdf7;color:var(--ink);padding:.32rem .42rem;min-height:37px}.mode-note{color:var(--muted);margin:0}.dashboard{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(300px,1fr);gap:1rem;align-items:start}.stage{border-radius:var(--round);overflow:hidden;background:var(--dark);color:#f4f8ed;border:1px solid #24453d;min-width:0}.stage-head{padding:1rem 1rem .35rem}.stage-head .eyebrow{color:var(--cyan);margin:0 0 .3rem}.stage-head p:last-child{color:#bfdbd2;min-height:3.15em;margin:.4rem 0 .2rem}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border-block:1px solid #36564d;background:#36564d}.metric{display:grid;gap:.1rem;min-width:0;background:#152e28;padding:.48rem .62rem;color:#d2e6df;font-size:.84rem}.metric b{font-size:clamp(1rem,2.35vw,1.52rem);font-weight:730;color:#edf8f3}.metric.active{box-shadow:inset 0 -3px var(--cyan);background:#24423a}.metric.final b{color:var(--gold)}.plot{position:relative;min-width:0;width:100%;min-height:0}.plot canvas{display:block;width:100%;height:clamp(308px,39vw,436px)}.plot canvas[hidden]{display:none}.legend{padding:.35rem 1rem .75rem;color:#cde1d9;font-size:.84rem;gap:.35rem .85rem}.legend span{display:inline-flex;align-items:center;gap:.4em}.swatch{display:inline-block;width:.65em;height:.65em;border-radius:50%;background:var(--swatch)}.playbar{background:#e5eee8;color:var(--ink);padding:.72rem 1rem .85rem;border-top:1px solid #36564d}.time-label{margin-left:auto;font-size:.93rem}.timeline{display:grid;gap:.12rem;margin-top:.4rem}.phase-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem}.phase-row button{padding:.23rem .12rem;border:0;border-top:2px solid #a9bfb4;background:transparent;color:#33564e;min-height:40px;line-height:1.2;font-size:.81rem}.phase-row button:hover{background:#d7e7dc}.phase-row button[aria-current=step]{color:#124c43;font-weight:800;border-top-color:#147064;background:#d4e6dc}.diagnostic{padding:.65rem .85rem;background:#ffe6bc;color:#3b2415;margin:.5rem 1rem;border-radius:8px}.side{display:grid;gap:1rem;min-width:0}.detail-head .pill{white-space:normal}.id-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.38rem;margin:.65rem 0 .35rem;align-items:end}.id-form label{display:grid;gap:.15rem;min-width:0}.form-msg{color:#8a3e24;margin:0}.rule,.note,.dim-key{color:var(--muted);font-size:.88rem}.score-box{display:flex;gap:.4rem .8rem;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#e7f0e9;border-radius:8px;padding:.52rem .65rem;margin:.55rem 0}.score{font-size:1.2rem;color:#07584b;font-weight:760}.vector-caption{display:block;margin-top:.55rem;font-weight:700}.vec{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:.3rem 0 .18rem}.coord{padding:.28rem .08rem .34rem;text-align:center;background:#eee9dd;min-width:0;border-radius:4px;font-size:.82rem}.coord dt{color:#476056;font-size:.76rem}.coord dd{margin:0}.coord .mini,.gatebar{display:block;position:relative;height:4px;background:#d8d8cd;margin:.22rem .12rem 0;border-radius:4px}.mini::before,.gatebar::before{content:'';position:absolute;left:50%;width:1px;top:-1px;bottom:-1px;background:#59695f}.mini i,.gatebar i{position:absolute;top:0;bottom:0;background:#13796d;border-radius:4px}.mini i.neg,.gatebar i.neg{background:#9b651f}.architecture{margin-top:1rem}.arch-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:.5rem;align-items:center;margin:.7rem 0}.flow-chip{padding:.52rem .66rem;background:#e7eee8;border:1px solid #cee0d6;border-radius:9px;font-size:.92rem;min-width:0}.flow-arrow{color:var(--pine);font-weight:800}.experts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.expert{min-width:0;border:1px solid #d5d5c7;background:#faf5e9;border-radius:11px;padding:.58rem}.expert.on{border-color:#237267;background:#e5f2eb}.expert h3{display:flex;justify-content:space-between;gap:.2rem .35rem;flex-wrap:wrap}.expert h3 small{font-weight:650;color:#1a6154}.expert dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .35rem;margin:.45rem 0 .25rem;font-size:.9rem}.expert dd{margin:0;text-align:right}.expert .vec{grid-template-columns:repeat(4,minmax(0,1fr))}.expert details{margin-top:.35rem}.expert summary{cursor:pointer;color:#155f52;font-size:.85rem}.equation{padding:.6rem .74rem;background:#f2eddf;border-left:3px solid #a3752c;border-radius:0 8px 8px 0;margin:.75rem 0 .1rem;overflow-wrap:anywhere}.tree-summary{display:flex;gap:.45rem;flex-wrap:wrap;margin:.65rem 0}.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.trunk,.branch{min-width:0;border:1px solid #dad3c3;border-radius:9px;padding:.38rem;background:#f5efe4}.branch{margin:.32rem 0 0;padding:.32rem;background:#fffbf1}.branch-stack{margin-left:.26rem;padding-left:.35rem;border-left:1px solid #b4beb0}.node-title{display:flex;justify-content:space-between;align-items:baseline;gap:.15rem .35rem;flex-wrap:wrap;font-size:.85rem}.node-no{font-size:.78rem;color:#496054}.tree [data-state=kept]{border-color:#287d70;background:#e5f1e8}.tree [data-state=pruned]{border-color:#cfb385}.tree [data-state=unseen]{color:#53655c}.leaves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:.28rem}.leaf{border:1px solid #d8d0be;border-radius:4px;text-align:center;font-size:.75rem;line-height:1.36;padding:.22rem .03rem;background:#f8f1e6;min-width:0}.leaf[data-focus=true]{outline:2px solid #a16a13;outline-offset:0}.results{margin-top:0}.rank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36rem;margin-top:.58rem}.rank-card{display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left;gap:.02rem .38rem;padding:.4rem .45rem;border:1px solid #d3d9cd;border-radius:8px;background:#fbf8ef;min-width:0;align-items:baseline}.rank-card:hover,.rank-card[aria-pressed=true]{background:#e9f2e9;border-color:#217368}.rank-card .order{grid-row:span 2;color:#66501c;font-weight:760;font-size:.84rem}.rank-card .name{font-weight:680;overflow-wrap:anywhere}.rank-card .card-score{color:#2b6052;font-size:.8rem;overflow-wrap:anywhere}.explain{margin:1rem 0}.explain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1.3rem;margin-top:.7rem}.explain p{color:var(--muted);margin-bottom:0}.sources{padding:1rem 0 1.8rem;border-top:1px solid var(--line);color:var(--muted)}.sources ul{margin:.4rem 0;padding-left:1.25rem}.sources li+li{margin-top:.32rem}.source-only{margin:1rem auto;padding:.6rem .8rem;border:1px dashed #876b37;background:#fff3cf}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1060px){.toolbar-controls{grid-template-columns:repeat(4,minmax(0,1fr))}.expert dl{font-size:.84rem}}@media(max-width:820px){.dashboard{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inspect .vec{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.wrap{width:calc(100% - 24px)}.hero{padding-top:1.55rem}.side{grid-template-columns:minmax(0,1fr)}.inspect .vec{grid-template-columns:repeat(8,minmax(0,1fr))}.experts,.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.arch-flow{grid-template-columns:1fr;gap:.25rem}.flow-arrow{text-align:center;line-height:1;transform:rotate(90deg)}.explain-grid{grid-template-columns:1fr}.phase-row{grid-template-columns:repeat(3,minmax(0,1fr))}.stage-head p:last-child{min-height:0}}@media(max-width:390px){.toolbar-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.inspect .vec{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:.39rem .34rem}.playbar,.stage-head{padding-inline:.68rem}.time-label{margin-left:0}.trunk,.branch{padding:.26rem}.branch-stack{margin-left:0;padding-left:.22rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.mini{display:block;position:relative;height:4px;background:#d8d8cd;margin:.3rem .1rem;border-radius:4px;overflow:hidden}.mini::before{content:'';position:absolute;left:50%;width:1px;top:0;bottom:0;background:#59695f}.mini i{position:absolute;top:0;bottom:0;background:#13796d;border-radius:4px}.mini i.neg{background:#9b651f}.hero{padding:1.3rem 0 1rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem)}.hero .intro{max-width:92ch}.expert .mini{width:100%}
+</style>
+<header class="wrap mast"><a href="https://visualized-maths.pages.dev/">← 返回科学可视化</a><span class="eyebrow">检索实验室 / 交互图解</span></header>
+<main class="wrap"><div class="hero"><p class="eyebrow">ANDROMEDA RETRIEVAL</p><h1>仙女座：广告候选检索</h1><p class="intro">在广告推荐的第一阶段，先决定哪些候选交给后续精排。切换两代公开框架的教学示意，观察合格规则、检索路径和排序如何改变候选集合。</p></div>
+<noscript><p class="diagnostic">此互动需要 JavaScript。页尾可查看官方资料。</p></noscript>
+<section class="toolbar" aria-labelledby="lab-title"><div class="toolbar-top"><h2 id="lab-title">实验条件</h2><div class="mode-switch" role="group" aria-label="公开框架的教学模式"><button type="button" data-mode="2026" aria-pressed="true">2026 · 专家路由</button><button type="button" data-mode="2024" aria-pressed="false">2024 · 层级索引</button></div></div><p class="mode-note" id="mode-note"></p><div class="personas" id="personas" role="group" aria-label="虚构人物预设"></div><div class="toolbar-controls" id="params"></div></section>
+<div class="dashboard"><section class="stage" aria-labelledby="phase-title"><div class="stage-head"><p class="eyebrow" id="phase-number">检索流程</p><h2 id="phase-title">候选池</h2><p id="phase-desc"></p></div><div class="metrics" id="metrics" aria-label="当前条件下各阶段实算数量"></div><figure><div class="plot" id="plot"><canvas id="canvas" role="img" aria-label="按主题排列的广告点流向前二十名托盘；阶段实算数量见上方" width="1" height="1">此浏览器无法显示 Canvas；仍可查看阶段计数与排名。</canvas></div><figcaption class="legend"><span><i class="swatch" style="--swatch:#81968b"></i>变暗：不在当前集合</span><span><i class="swatch" style="--swatch:#82ead9"></i>青：参与逐条评估</span><span><i class="swatch" style="--swatch:#f4ce7e"></i>金：入围 Top 20</span></figcaption></figure><p class="diagnostic" id="error" role="alert" hidden></p><div class="playbar"><div class="transport"><button class="btn primary" id="toggle" type="button">暂停</button><button class="btn" id="step" type="button">下一步</button><button class="btn" id="replay" type="button">重播</button><time class="time-label mono" id="clock">00.0 / 30.0 秒</time></div><div class="timeline"><label class="sr" for="progress">播放进度（秒）</label><input id="progress" type="range" min="0" max="30" value="0" step="0.01"><div class="phase-row" id="phase-buttons" role="group" aria-label="跳转到指定阶段"></div></div></div></section>
+<div class="side"><section class="inspect" aria-labelledby="inspect-title"><div class="detail-head"><h2 id="inspect-title">单条检查</h2><span class="pill">人工数据</span></div><form class="id-form" id="lookup"><label for="ad-id">广告编号<input id="ad-id" autocomplete="off" maxlength="8" placeholder="如 A0001"></label><button class="btn" type="submit">查看</button></form><p class="form-msg small" id="lookup-msg" role="status"></p><div id="detail"></div></section><section class="results" aria-labelledby="rank-title"><div class="sections-head"><h2 id="rank-title">Top 20</h2><span class="pill" id="rank-tag">本次计算</span></div><p class="note">可提前检查完整结果。卡片按本模式检索分排列，点击查看广告与路径。</p><div class="rank-grid" id="ranking" role="group" aria-label="按分数降序的广告"></div></section></div></div>
+<section class="architecture" aria-labelledby="arch-title"><div class="sections-head"><h2 id="arch-title"></h2><span class="pill" id="arch-tag"></span></div><div id="architecture"></div></section>
+<section class="explain" aria-labelledby="bounds-title"><h2 id="bounds-title">哪些来自公开框架？</h2><div class="explain-grid"><div><h3>2024 · 分层缩小检索范围</h3><p>公开资料介绍层级索引和检索模型的联合优化，以及硬件协同。这里用固定质心与 beam 裁剪来讲解层级思路，未复现官方联合训练、模型弹性或硬件实现。</p></div><div><h3>2026 · 对合格候选逐条评估</h3><p>公开资料介绍多个用户专家塔、广告与实时上下文的联合表示，以及广告感知的 MoE 路由：选取靠前专家，评估每个合格候选并返回 Top‑K。这不是把检索等同于简单余弦最近邻。</p></div><div><h3>人工参数，不是平台权重</h3><p>固定种子生成 1,200 条广告；六个兴趣主题、八维表示、四专家、选二、前二十与各公式系数都为教学选择。国家与设备只是此玩具的合格规则，不代表 Meta 的规则。</p></div><div><h3>只演示第一阶段</h3><p>两种玩具打分单位不同，不可跨模式比分，也不能由数量推断平台性能。结果交给后续精排，不直接决定展示、拍卖或 ROAS。</p></div></div></section></main>
+<footer class="wrap sources"><h2>官方来源 · Meta Engineering</h2><ul><li><a href="https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/">2026-10-28 · Meta Andromeda：下一代广告检索与 GPU 协同设计</a></li><li><a href="https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/">2024-12-02 · Meta Andromeda：个性化广告检索引擎</a></li></ul></footer>
+<script>(function(root, factory) {
+  'use strict';
+  const model = factory();
+  if (typeof module === 'object' && module.exports) module.exports = model;
+  if (root) root.AndromedaModel = model;
+})(typeof window === 'object' ? window : null, function() {
+  'use strict';
+  const N = 1200, D = 8, K = 20, SEED = 20241028;
+  const themes = ['户外','数码','家居','餐饮','出行','文娱'];
+  const dims = themes.concat(['场景 A','场景 B']);
+  const countries = ['中国','日本','德国'];
+  const devices = ['手机','桌面'];
+  const variants = ['偏低','居中','偏高'];
+  const beam = [3, 5, 6];
+  const personas = [
+    {name:'周末徒步者', interests:[93,26,34,56,85,30], country:0, device:0},
+    {name:'数码编辑', interests:[24,96,37,31,43,73], country:1, device:1},
+    {name:'居家料理人', interests:[17,26,91,98,29,42], country:2, device:0},
+    {name:'城市看展人', interests:[28,46,37,69,77,95], country:0, device:1}
+  ];
+  const phases = [
+    {at:0, name:'候选池', text:'每个点代表一条人工广告；颜色区分六个主题。'},
+    {at:4.5, name:'合格筛选', text:'国家和设备必须同时命中人工规则。未通过的点变暗。'},
+    {at:9.5, name:'检索路径', text26:'对每条合格广告单独选专家；下面只展开当前检查对象的路由。', text24:'按质心为各层扩展节点排序，保留有限枝路；未扩展枝路不会进入逐条评分。'},
+    {at:15, name:'检索打分', text26:'所有合格广告都计算混合专家分数。青色点是实际评估集。', text24:'只为保留叶节点中的合格广告打分。青色点是实际评估集。'},
+    {at:22, name:'取 Top 20', text:'按本模式的检索分数降序取前二十；点按名次进入下方托盘。'},
+    {at:27, name:'交给后续精排', text:'检索在此结束。没有计算最终展示、拍卖或经营结果。'}
+  ];
+  const duration = 30;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const vec = f => Array.from({length:D}, (_,i) => f(i));
+  const dot = (a,b) => a.reduce((total,x,i) => total + x*b[i], 0);
+  const finite = (x,fallback) => typeof x === 'number' && Number.isFinite(x) ? x : fallback;
+  function randomStream(seed) {
+    let s = seed >>> 0;
+    return () => ((s = (Math.imul(s,1664525) + 1013904223) >>> 0) / 4294967296);
+  }
+  const rng = randomStream(SEED);
+  const spread = () => 2*rng()-1;
+  const suffixes = [
+    ['轻量背包','露营灯','步道鞋','折叠椅','保温壶'], ['键盘套件','屏幕支架','阅读器','桌面扩展坞','静音鼠标'],
+    ['收纳架','香氛灯','地毯','床品套组','壁挂钟'], ['烘焙盒','手冲壶','米面礼盒','调味套装','午餐便当'],
+    ['周末车票','城市漫游','轻便行李箱','骑行地图','短途住宿'], ['展览门票','剧场季票','绘本套装','独立杂志','影展通票']
+  ];
+  const cx = [-0.75, 0.22, 0.68], dx = [0.72,-0.64];
+  const ads = Array.from({length:N}, (_,i) => {
+    const theme = i%themes.length, variant = Math.floor(rng()*3), segment = Math.floor(rng()*4);
+    const home = Math.floor(rng()*3), primary = Math.floor(rng()*2);
+    let countryMask = 1<<home;
+    for (let j=0;j<3;j++) if (j !== home && rng() < 0.61) countryMask |= 1<<j;
+    const deviceMask = rng() < 0.56 ? 3 : 1<<primary;
+    const style = variant-1, cluster = segment-1.5;
+    const base = vec(j => {
+      if (j===6) return clamp(.51*style + .20*spread() + .17*cx[home],-1,1);
+      if (j===7) return clamp(.36*cluster + .23*spread() + .17*dx[primary],-1,1);
+      const motif = j === (theme+1+segment)%6 ? .21 : -.09;
+      return clamp((j===theme ? .70 : motif)+.21*spread()+.10*style*(j%2 ? 1 : -1),-1,1);
+    });
+    return {i,id:'A'+String(i+1).padStart(4,'0'),title:suffixes[theme][Math.floor(rng()*5)],theme,variant,segment,home,primary,countryMask,deviceMask,base};
+  });
+  const rWeights = randomStream(SEED ^ 0xa5a51382);
+  const rSym = () => 2*rWeights()-1;
+  const experts = Array.from({length:4},(_,e) => ({
+    gain:vec(j => .83+.33*rWeights()+(j%4===e ? .29 : 0)), offset:vec(() => .24*rSym()),
+    gate:vec(j => .51*rSym()+(j===2*e ? .51 : 0)), gateBias:.14*rSym(),
+    match:vec(j => .70+.44*rWeights()+(j%4===e ? .32 : 0)),
+    pair:vec(() => .24*rSym()), bias:.09*rSym()
+  }));
+  function centroid(ids) {
+    const v = vec(() => 0);
+    for (const i of ids) for (let j=0;j<D;j++) v[j] += ads[i].base[j];
+    return v.map(x => ids.length ? x/ids.length : 0);
+  }
+  function node(key,label,level,ids,children) {
+    return {key,label,level,ids,children,centroid:centroid(ids)};
+  }
+  const layers = [[],[],[]];
+  const tree = themes.map((label,t) => {
+    const ids = ads.filter(a=>a.theme===t).map(a=>a.i), tk = 'T'+(t+1);
+    const children = variants.map((v,s) => {
+      const sv = ids.filter(i=>ads[i].variant===s), sk = tk+'.'+(s+1);
+      const leaves = Array.from({length:4},(_,l) => node(sk+'.'+(l+1),'叶 '+(l+1),2,sv.filter(i=>ads[i].segment===l),[]));
+      layers[2].push(...leaves);
+      const child = node(sk,v,1,sv,leaves);
+      layers[1].push(child);
+      return child;
+    });
+    const root = node(tk,label,0,ids,children);
+    layers[0].push(root);
+    return root;
+  });
+  const defaults = {mode:'2026',interests:personas[0].interests.slice(),country:0,device:0};
+  function normalize(p, previous) {
+    p = p || {};
+    const base = previous || defaults;
+    return {
+      mode:p.mode==='2024'||p.mode==='2026' ? p.mode : base.mode,
+      interests:themes.map((_,j)=>clamp(Math.round(finite(Array.isArray(p.interests) ? p.interests[j] : undefined,base.interests[j])),0,100)),
+      country:clamp(Math.round(finite(p.country,base.country)),0,2),
+      device:clamp(Math.round(finite(p.device,base.device)),0,1)
+    };
+  }
+  function query(p) {
+    return vec(j => j<6 ? p.interests[j]/50-1 : j===6 ? cx[p.country] : dx[p.device]);
+  }
+  function contextualize(a,p) {
+    const c = cx[p.country], d = dx[p.device], local = p.country===a.home ? 1 : -1, deviceMatch = p.device===a.primary ? 1 : -1;
+    return vec(j => clamp(a.base[j]+(j<6 ? (j===a.theme ? .13*local : .07*d*(j%2 ? 1 : -1)) : j===6 ? .36*c+.11*local : .34*d+.12*deviceMatch),-1,1));
+  }
+  function score26(a,p,u,heads) {
+    const z = contextualize(a,p);
+    const gates = experts.map((e,k) => e.gateBias + dot(e.gate,z)/2.4 + .29*dot(heads[k],z)/D + .22*u[(k*2+1)%6]);
+    const chosen = [0,1,2,3].sort((i,j)=>gates[j]-gates[i]||i-j).slice(0,2);
+    const peak = gates[chosen[0]], terms = chosen.map(k=>Math.exp(gates[k]-peak));
+    const denom = terms[0]+terms[1];
+    const parts = chosen.map((k,r) => {
+      const h = heads[k], e = experts[k];
+      const linear = dot(h.map((x,j)=>x*e.match[j]),z)/D;
+      const pair = dot(e.pair,z.map((x,j)=>x*h[(j+1)%D]))/D;
+      const interaction = Math.tanh(2.3*linear + 1.5*pair + e.bias);
+      const weight = terms[r]/denom;
+      return {k,weight,interaction,contribution:weight*interaction};
+    });
+    return {i:a.i,z,gates,parts,score:parts.reduce((s,v)=>s+v.contribution,0)};
+  }
+  function route24(u,eligible) {
+    const byKey = Object.create(null), reports = [];
+    let frontier = tree, keptNodes = [];
+    for (let l=0;l<3;l++) {
+      const entries = frontier.map(n => {
+        const eligibleCount = n.ids.reduce((s,i)=>s+eligible[i],0);
+        const row = {key:n.key, eligibleCount, similarity:dot(u,n.centroid)/D, kept:false};
+        byKey[n.key] = row;
+        return {n,row};
+      });
+      const ranked = entries.filter(x=>x.row.eligibleCount>0).sort((a,b)=>b.row.similarity-a.row.similarity||(a.n.key<b.n.key ? -1 : 1));
+      keptNodes = ranked.slice(0,beam[l]).map(x=>{x.row.kept=true;return x.n;});
+      reports.push({visited:entries.length, kept:keptNodes.length, available:layers[l].length, beam:beam[l]});
+      frontier = keptNodes.flatMap(n=>n.children);
+    }
+    return {byKey,reports,ids:keptNodes.flatMap(n=>n.ids.filter(i=>eligible[i]))};
+  }
+  function score24(a,u) {
+    const z = a.base;
+    const component = z.map((x,j)=>x*u[j]*(j<6 ? 1 : .7)/D);
+    const score = component.reduce((s,x)=>s+x,0) + .12*u[a.theme] - .025*Math.abs(z[7]-u[7]);
+    return {i:a.i,z,score,key:`T${a.theme+1}.${a.variant+1}.${a.segment+1}`};
+  }
+  function run(raw) {
+    const params = normalize(raw), u = query(params), modern = params.mode==='2026';
+    const eligible = new Uint8Array(N), evaluated = new Uint8Array(N), rank = new Uint16Array(N), records = new Array(N).fill(null);
+    const qualified = ads.filter(a=>{
+      const yes = !!(a.countryMask&(1<<params.country)) && !!(a.deviceMask&(1<<params.device));
+      eligible[a.i] = +yes;
+      return yes;
+    }).map(a=>a.i);
+    const heads = modern ? experts.map(e=>vec(j=>Math.tanh(e.gain[j]*u[j]+e.offset[j]))) : null;
+    const routing = modern ? null : route24(u,eligible);
+    const toScore = modern ? qualified : routing.ids;
+    const scored = toScore.map(i=>{
+      const result = modern ? score26(ads[i],params,u,heads) : score24(ads[i],u);
+      records[i] = result;
+      evaluated[i] = 1;
+      return result;
+    });
+    scored.sort((a,b)=>b.score-a.score||a.i-b.i);
+    const top = scored.slice(0,K);
+    top.forEach((a,i)=>{rank[a.i]=i+1;});
+    return {params,u,heads,eligible,evaluated,rank,records,routing,top,counts:{pool:ads.length,eligible:qualified.length,scored:scored.length,top:top.length}};
+  }
+  function frame(t) {
+    const time = clamp(finite(t,0),0,duration);
+    let index = phases.length-1;
+    while (index && time<phases[index].at) index--;
+    const phase = phases[index], next = phases[index+1];
+    return {time,index,phase,progress:(time-phase.at)/((next ? next.at : duration)-phase.at)};
+  }
+  const labelsFor = (mask,labels) => labels.filter((_,i)=>mask&(1<<i));
+  return {N,D,K,SEED,themes,dims,countries,devices,personas,defaults,ads,tree,layers,phases,duration,normalize,run,frame,labelsFor};
+});
+</script>
+<script>(function() {
+  'use strict';
+  const M = window.AndromedaModel;
+  const $ = id => document.getElementById(id);
+  const el = (tag,cls,text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  const btn = (cls,text) => {const n=el('button',cls,text);n.type='button';return n;};
+  const fmt = (x,n=3) => Math.abs(x)<.5*10**(-n) ? (0).toFixed(n) : x.toFixed(n);
+  const count = x => x.toLocaleString('zh-CN');
+  const badge = text => el('span','pill',text);
+  const clamp01 = x => Math.max(0,Math.min(1,x));
+  const smooth = x => {const u=clamp01(x);return u*u*(3-2*u);};
+  const mix = (a,b,k) => a+(b-a)*k;
+  const colors = ['#9bd5ab','#7ccef2','#c6baf0','#f3bb9a','#93dedb','#e8b0cf'];
+  const C = {canvas:$('canvas'),plot:$('plot'),title:$('phase-title'),desc:$('phase-desc'),phaseNumber:$('phase-number'),clock:$('clock'),range:$('progress'),toggle:$('toggle'),step:$('step'),replay:$('replay'),error:$('error')};
+  const reduce = typeof window.matchMedia==='function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+  let ctx=null, ready=false, playing=false, time=0, error=null, result=null, selected=-1;
+  let raf=0, last=null, shownPhase=-1, shownTime='', selectedCards=new Map();
+  let metricNodes=[], phaseButtons=[], personaButtons=[], sliders=[], country, device;
+  const modeButtons=Array.from(document.querySelectorAll('[data-mode]'));
+  function getState() {
+    return {ready,playing,duration:M ? M.duration : 30,time,error,stage:result ? M.frame(time).index : null,selected:selected>=0&&M ? M.ads[selected].id : null,counts:result ? {...result.counts} : null,params:result ? {...result.params,interests:result.params.interests.slice()} : null};
+  }
+  window.__demo = {state:getState,seek,replay,setParams,step:advance,pause,selectAd};
+  function fail(message,ex) {
+    error=message;
+    playing=false;
+    stopClock();
+    C.error.hidden=false;
+    C.error.textContent=message;
+    if (ex && window.console) console.warn(message,ex);
+    syncPlayback();
+  }
+  function stopClock() {
+    if (raf) window.cancelAnimationFrame(raf);
+    raf=0;last=null;
+  }
+  function schedule() {
+    if (ready && playing && !error && !document.hidden && !raf) raf=window.requestAnimationFrame(tick);
+  }
+  function tick(stamp) {
+    raf=0;
+    if (!playing || document.hidden || error) {last=null;return;}
+    if (last!==null) time=M.frame(time+Math.max(0,Math.min(.1,(stamp-last)/1000))).time;
+    last=stamp;
+    if (time>=M.duration) {playing=false;last=null;}
+    paint();
+    schedule();
+  }
+  function seek(t) {
+    if (!ready || !Number.isFinite(t)) return getState();
+    stopClock();playing=false;time=M.frame(t).time;paint();
+    return getState();
+  }
+  function replay() {
+    if (!ready || error) return getState();
+    stopClock();time=0;playing=true;paint();schedule();
+    return getState();
+  }
+  function pause() {
+    if (ready) {stopClock();playing=false;paint();}
+    return getState();
+  }
+  function advance() {
+    if (!ready) return getState();
+    const next=M.phases[M.frame(time).index+1];
+    return seek(next ? next.at : M.duration);
+  }
+  function toggle() {
+    if (playing) return pause();
+    if (!ready || error) return getState();
+    if (time>=M.duration) return replay();
+    playing=true;last=null;paint();schedule();
+    return getState();
+  }
+  function syncPlayback() {
+    C.toggle.textContent=playing?'暂停':M&&time>=M.duration?'从头播放':'继续播放';
+    C.toggle.disabled=!ready||!!error;
+    C.replay.disabled=!ready||!!error;
+    C.step.disabled=!ready||time>=M.duration;
+    C.range.disabled=!ready;
+  }
+  function makeSelect(title,values,changed) {
+    const label=el('label','select-wrap'), select=el('select');
+    label.append(el('span','',title),select);
+    values.forEach((name,i)=>{const o=el('option','',name);o.value=i;select.append(o);});
+    select.addEventListener('change',()=>changed(Number(select.value)));
+    $('params').append(label);
+    return select;
+  }
+  function initControls() {
+    modeButtons.forEach(b=>b.addEventListener('click',()=>setParams({mode:b.dataset.mode})));
+    personaButtons=M.personas.map(p=>{
+      const b=btn('',p.name);
+      b.addEventListener('click',()=>setParams(p));
+      $('personas').append(b);
+      return b;
+    });
+    sliders=M.themes.map((name,i)=>{
+      const label=el('label','sl'), cap=el('span'), r=el('input'), out=el('output');
+      r.type='range';r.min=0;r.max=100;r.step=1;r.id='interest-'+i;
+      label.htmlFor=r.id;
+      r.setAttribute('aria-label',name+'兴趣');out.htmlFor=r.id;
+      cap.append(el('b','',name),out);label.append(cap,r);$('params').append(label);
+      r.addEventListener('input',()=>{
+        const interests=result.params.interests.slice();
+        interests[i]=Number(r.value);
+        setParams({interests});
+      });
+      return {r,out};
+    });
+    country=makeSelect('国家',M.countries,x=>setParams({country:x}));
+    device=makeSelect('设备',M.devices,x=>setParams({device:x}));
+    const labels=[['pool','候选广告'],['eligible','合格广告'],['scored','逐条评估'],['top','前 20']];
+    metricNodes=labels.map(([key,title])=>{
+      const n=el('div','metric'+(key==='top'?' final':'')), b=el('b');
+      n.append(el('span','',title),b);$('metrics').append(n);return {key,n,b};
+    });
+    C.range.max=M.duration;
+    phaseButtons=M.phases.map(p=>{
+      const b=btn('',p.name);b.addEventListener('click',()=>seek(p.at));$('phase-buttons').append(b);return b;
+    });
+    C.toggle.addEventListener('click',toggle);
+    C.replay.addEventListener('click',replay);
+    C.step.addEventListener('click',advance);
+    C.range.addEventListener('input',()=>seek(Number(C.range.value)));
+    $('lookup').addEventListener('submit',ev=>{ev.preventDefault();selectAd($('ad-id').value);});
+    document.addEventListener('visibilitychange',()=>{
+      if (document.hidden) stopClock(); else {last=null;paint();schedule();}
+    });
+    window.addEventListener('resize',paint);
+    if (typeof ResizeObserver==='function') new ResizeObserver(paint).observe(C.plot);
+    if (reduce.addEventListener) reduce.addEventListener('change',paint);
+  }
+  function updateParams() {
+    const p=result.params;
+    modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===p.mode)));
+    personaButtons.forEach((b,i)=>{
+      const q=M.personas[i];
+      b.setAttribute('aria-pressed',String(q.country===p.country && q.device===p.device && q.interests.every((v,j)=>v===p.interests[j])));
+    });
+    sliders.forEach(({r,out},i)=>{r.value=p.interests[i];out.value=p.interests[i];});
+    country.value=p.country;device.value=p.device;
+    $('mode-note').textContent=p.mode==='2026' ? '2026 教学模式（默认）：逐条评估全部合格广告。修改条件会重新计算并从头播放。' : '2024 教学模式：通过三层索引缩小评估集。分数只在当前模式内解释。';
+    metricNodes.forEach(({key,b})=>{b.textContent=count(result.counts[key]);});
+  }
+  function setParams(p) {
+    if (!ready) return getState();
+    try {
+      result=M.run(M.normalize(p,result.params));
+      selected=result.top.length ? result.top[0].i : 0;
+      $('lookup-msg').textContent='';
+      shownPhase=-1;
+      updateParams();renderCards();renderSelection();
+      return replay();
+    } catch(ex) {fail('参数更新失败。请刷新页面后重试。',ex);return getState();}
+  }
+  function selectAd(id) {
+    if (!ready) return getState();
+    const match=/^A?(\d{1,4})$/i.exec(String(id).trim());
+    const ordinal=match ? Number(match[1]) : 0;
+    if (ordinal<1 || ordinal>M.N) {
+      $('lookup-msg').textContent='请输入 A0001 至 A1200 之间的编号。';
+      return getState();
+    }
+    selected=ordinal-1;
+    $('lookup-msg').textContent='';renderSelection();paint();
+    return getState();
+  }
+  function renderCards() {
+    const target=$('ranking');target.replaceChildren();selectedCards=new Map();
+    $('rank-tag').textContent=result.top.length+' 条 · '+result.params.mode;
+    for (const [i,row] of result.top.entries()) {
+      const a=M.ads[row.i], b=btn('rank-card','');
+      b.append(el('span','order mono',String(i+1).padStart(2,'0')),el('span','name',a.title),el('span','card-score mono',a.id+' · '+fmt(row.score,4)));
+      b.addEventListener('click',()=>selectAd(a.id));
+      selectedCards.set(row.i,b);target.append(b);
+    }
+    if (!result.top.length) target.append(el('p','note','当前没有可交出的候选。'));
+  }
+  function bar(x,scale,cls) {
+    const track=el('span',cls), fill=el('i',x<0?'neg':'');
+    const end=50*Math.min(1,Math.abs(x)/scale);
+    fill.style.width=end+'%';fill.style.left=(x<0?50-end:50)+'%';
+    track.setAttribute('aria-hidden','true');track.append(fill);return track;
+  }
+  function vector(values) {
+    const dl=el('dl','vec');
+    values.forEach((x,j)=>{
+      const cell=el('div','coord');cell.title=M.dims[j]+'：'+fmt(x);
+      const dt=el('dt','',M.dims[j]), dd=el('dd','mono',fmt(x,2));
+      dd.append(bar(x,1,'mini'));cell.append(dt,dd);dl.append(cell);
+    });
+    return dl;
+  }
+  function renderSelection() {
+    const a=M.ads[selected], record=result.records[selected], modern=result.params.mode==='2026';
+    $('ad-id').value=a.id;
+    selectedCards.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+    const target=$('detail');target.replaceChildren();
+    const row=el('div','detail-head');row.append(el('h3','',a.title),badge(M.themes[a.theme]+' · '+a.id));
+    const cs=M.labelsFor(a.countryMask,M.countries).join(' / '), ds=M.labelsFor(a.deviceMask,M.devices).join(' / ');
+    const countryOK=Boolean(a.countryMask&(1<<result.params.country)), deviceOK=Boolean(a.deviceMask&(1<<result.params.device));
+    target.append(el('p','note','预计算详情：可提前检查完整结果，动画只演示筛选流程。'),row,el('p','rule',`允许国家：${cs}（${countryOK?'通过':'不符'}）｜允许设备：${ds}（${deviceOK?'通过':'不符'}）`));
+    const box=el('div','score-box');
+    let status=!result.eligible[selected]?'不合格':!record?'合格 · 未进入评估':result.rank[selected]?'第 '+result.rank[selected]+' 名':'已评估 · 未入围';
+    box.append(el('b','',status),el('span','score mono',record?fmt(record.score,5):'无检索分'));
+    target.append(box);
+    const label=modern&&record?'广告 × 实时上下文 · z':'广告基础向量 · z₀';
+    target.append(el('b','vector-caption',label),vector(record?record.z:a.base));
+    if (!record) target.append(el('p','note',result.eligible[selected]?'所在叶节点未被 beam 保留；此广告未逐条评分。':'合格筛选已排除该广告；没有计算检索分。'));
+    target.append(el('b','vector-caption','当前用户与场景 · u'),vector(result.u),el('p','dim-key','场景 A 随国家变化，场景 B 随设备变化；数值为教学编码。条形以零为中心。'));
+    if (modern) renderExperts(record,a); else renderTree(a);
+  }
+  function flow(parts) {
+    const n=el('div','arch-flow');
+    parts.forEach((x,i)=>{if(i)n.append(el('span','flow-arrow','→'));n.append(el('div','flow-chip',x));});
+    return n;
+  }
+  function renderExperts(record,a) {
+    $('arch-title').textContent='2026 · 同一广告，挑两个专家';
+    $('arch-tag').textContent='4 个用户专家 / 单广告视角';
+    const target=$('architecture');target.replaceChildren();
+    target.append(el('p','note','用户与场景向量分别进入四个用户专家塔。广告向量与实时上下文合成 z；路由同时读取 z、用户向量 u 和相应的专家向量。'),flow(['u → 四个用户专家向量',a.id+' 与上下文 → 四个 gate 分','Top 2 内归一化 → 加权匹配']));
+    const list=el('div','experts');
+    const scale=record ? Math.max(1,...record.gates.map(Math.abs)) : 1;
+    result.heads.forEach((h,k)=>{
+      const part=record&&record.parts.find(p=>p.k===k), card=el('article','expert'+(part?' on':''));
+      const title=el('h3','',`专家 ${k+1}`);
+      title.append(el('small','',part?'已选中':record?'未选中':'未路由'));
+
+      card.append(title,el('p','vector-caption','用户专家向量'),vector(h));
+      if (record) {
+        const gate=el('p','mono','gate：'+fmt(record.gates[k],5));
+        gate.append(bar(record.gates[k],scale,'mini'));card.append(gate);
+      }
+      if (part) {
+        card.append(el('p','mono',`权重 ${fmt(part.weight,5)} × 匹配 ${fmt(part.interaction,5)} = ${fmt(part.contribution,5)}`));
+      }
+      list.append(card);
+    });
+    target.append(list,el('p','note',record?'两项贡献相加得到检索分 '+fmt(record.score,5)+'；各项独立四舍五入。':'此广告未通过合格筛选。上方展示用户专家向量，但未计算该广告的 gate、权重或匹配贡献。'));
+  }
+  function renderTree(a) {
+    $('arch-title').textContent='2024 · 逐层保留有限枝路';
+    $('arch-tag').textContent='质心相似度 / 三层 beam';
+    const target=$('architecture'), route=result.routing;
+    const keys=[`T${a.theme+1}`,`T${a.theme+1}.${a.variant+1}`,`T${a.theme+1}.${a.variant+1}.${a.segment+1}`];
+    const labels=['主题','变体','叶节点'];
+    target.replaceChildren();
+    target.append(el('p','note','每层只比较上一层保留节点的子节点；没有合格广告的节点不参与保留排序。质心相似度用于选枝，不是单条广告的检索分。'),flow(labels.map((label,i)=>`${label} · 最多保留 ${route.reports[i].beam}`)));
+    const list=el('div','experts');
+    route.reports.forEach((report,i)=>{
+      const key=keys[i], row=route.byKey[key];
+      const node=M.layers[i].find(n=>n.key===key);
+      const card=el('article','expert'+(row&&row.kept?' on':''));
+      card.append(el('h3','',labels[i]),el('p','mono',`全层 ${report.available} · 访问 ${report.visited} · 保留 ${report.kept}`));
+      card.append(el('b','',`${key} · ${node.label}`));
+      const status=!row?'未访问（上层未保留）':row.kept?'已保留':row.eligibleCount?'未保留（超出 beam）':'未保留（无合格广告）';
+      card.append(el('p','',status));
+      if (row) card.append(el('p','mono',`合格 ${row.eligibleCount} · 相似度 ${fmt(row.similarity,5)}`));
+      list.append(card);
+    });
+    target.append(el('p','vector-caption',a.id+' 所在路径'),list);
+  }
+  let hitPoints=[];
+  function draw(frame) {
+    if (!ctx) return;
+    const w=C.plot.clientWidth;
+    if (w<1) {hitPoints=[];return;}
+    const cols=w<480?2:3, rows=Math.ceil(M.themes.length/cols);
+    const h=rows*108+112;
+    const dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+    const bw=Math.round(w*dpr), bh=Math.round(h*dpr);
+    if (C.canvas.width!==bw) C.canvas.width=bw;
+    if (C.canvas.height!==bh) C.canvas.height=bh;
+    const height=h+'px';
+    if (C.canvas.style.height!==height) C.canvas.style.height=height;
+    ctx.setTransform(bw/w,0,0,bh/h,0,0);
+    ctx.clearRect(0,0,w,h);
+    const pad=Math.min(14,w*.05), cell=(w-2*pad)/cols, trayY=rows*108;
+    const slot=(w-2*pad)/10;
+    const rankStart=M.phases[4].at, rankEnd=M.phases[5].at;
+    const progress=clamp01((frame.time-rankStart)/(rankEnd-rankStart));
+    ctx.textBaseline='middle';
+    ctx.font='12px system-ui, sans-serif';
+    for (let i=0;i<M.themes.length;i++) {
+      const x=pad+(i%cols)*cell, y=Math.floor(i/cols)*108;
+      ctx.fillStyle=colors[i];ctx.fillText(M.themes[i],x+4,y+15);
+      ctx.strokeStyle='#81968b55';ctx.strokeRect(x+1,y+27,Math.max(0,cell-4),73);
+    }
+    ctx.fillStyle='#f4ce7e';
+    ctx.fillText(frame.index===5?'交给后续精排':'Top '+M.K+' 托盘',pad,trayY+12);
+    for (let k=0;k<M.K;k++) {
+      const x=pad+(k%10)*slot, y=trayY+26+Math.floor(k/10)*38;
+      ctx.strokeStyle='#81968b66';ctx.strokeRect(x+1,y,Math.max(0,slot-2),33);
+      if (slot>=18) {
+        ctx.textAlign='center';ctx.fillStyle='#9baea7';ctx.font='10px system-ui, sans-serif';
+        ctx.fillText(String(k+1),x+slot/2,y+25);ctx.textAlign='left';
+      }
+    }
+    hitPoints=new Array(M.N);
+    const layers=[[],[],[]];
+    for (const a of M.ads) {
+      const i=a.i, n=Math.floor(i/M.themes.length), rank=result.rank[i];
+      const x0=pad+(a.theme%cols)*cell+4+(n%20+.5)*Math.max(0,cell-10)/20;
+      const y0=Math.floor(a.theme/cols)*108+31+(Math.floor(n/20)+.5)*6.4;
+      const finalist=frame.index>=4&&rank>0;
+      const active=frame.index===0||(frame.index<3?result.eligible[i]:result.evaluated[i]);
+      const m=finalist?(reduce.matches?1:smooth((progress-.48*(rank-1)/Math.max(1,M.K-1))/.52)):0;
+      const x=finalist?mix(x0,pad+((rank-1)%10+.5)*slot,m):x0;
+      const y=finalist?mix(y0,trayY+36+Math.floor((rank-1)/10)*38,m):y0;
+      const point={i,x,y,finalist,active};
+      hitPoints[i]=point;
+      layers[finalist?2:active?1:0].push(point);
+    }
+    for (const layer of layers) for (const p of layer) {
+      ctx.globalAlpha=p.finalist?1:p.active?(frame.index>=4?.35:.9):.24;
+      ctx.fillStyle=p.finalist?'#f4ce7e':!p.active?'#81968b':frame.index>=3?'#82ead9':colors[M.ads[p.i].theme];
+      ctx.beginPath();ctx.arc(p.x,p.y,p.finalist?3.25:Math.min(2,Math.max(.85,cell/65)),0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    const p=hitPoints[selected];
+    if (p) {
+      ctx.lineWidth=1.5;ctx.strokeStyle='#ffffff';ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.stroke();ctx.lineWidth=1;
+    }
+  }
+  function pickPoint(ev) {
+    if (!ready || !hitPoints.length) return;
+    const rect=C.canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x=(ev.clientX-rect.left)*C.plot.clientWidth/rect.width;
+    const y=(ev.clientY-rect.top)*parseFloat(C.canvas.style.height)/rect.height;
+    let best=null, d2=64;
+    for (const p of hitPoints) {
+      const d=(p.x-x)**2+(p.y-y)**2;
+      if (d<d2 || (d===d2&&best&&p.finalist&&!best.finalist)) {best=p;d2=d;}
+    }
+    if (best) selectAd(M.ads[best.i].id);
+  }
+  function paint() {
+    if (!ready || !result) return;
+    const frame=M.frame(time);
+    if (shownPhase!==frame.index) {
+      shownPhase=frame.index;
+      C.phaseNumber.textContent=`阶段 ${frame.index+1} / ${M.phases.length}`;
+      C.title.textContent=frame.phase.name;
+      C.desc.textContent=frame.phase.text||(result.params.mode==='2026'?frame.phase.text26:frame.phase.text24);
+      phaseButtons.forEach((b,i)=>{
+        if (i===frame.index) b.setAttribute('aria-current','step');
+        else b.removeAttribute('aria-current');
+      });
+      const starts={pool:0,eligible:1,scored:3,top:4};
+      metricNodes.forEach(({key,n})=>n.classList.toggle('active',frame.index>=starts[key]));
+    }
+    const label=fmt(time,1).padStart(4,'0')+' / '+fmt(M.duration,1)+' 秒';
+    if (label!==shownTime) {shownTime=label;C.clock.textContent=label;}
+    C.range.value=String(time);
+    C.range.setAttribute('aria-valuetext',fmt(time,2)+' 秒：'+frame.phase.name);
+    syncPlayback();
+    draw(frame);
+  }
+  function init() {
+    syncPlayback();
+    try {
+      if (!M || typeof M.run!=='function') {fail('未载入检索模型。请打开已构建的互动页面。');return;}
+      initControls();
+      result=M.run(M.defaults);
+      selected=result.top.length?result.top[0].i:0;
+      try {ctx=C.canvas.getContext('2d');} catch (_) {ctx=null;}
+      C.canvas.style.display='block';
+      C.canvas.style.width='100%';
+      if (ctx) C.canvas.addEventListener('click',pickPoint);
+      else {
+        C.canvas.hidden=true;C.canvas.style.display='none';
+        C.error.hidden=false;C.error.textContent='Canvas 不可用；仍可查看阶段计数、广告详情和排名。';
+      }
+      updateParams();renderCards();renderSelection();
+      ready=true;
+      window.__demo.play=()=>playing?getState():toggle();
+      replay();
+    } catch (ex) {
+      ready=false;
+      fail('互动初始化失败。请刷新页面后重试。',ex);
+    }
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+</body></html>
